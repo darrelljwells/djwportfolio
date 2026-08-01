@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darrell J. Wells — Timeline</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #241f1a;
+  --sub: #83786c;
+  --paper: #fbf7f0;
+  --card: #ffffff;
+  --line: #e9e0d2;
+  --build: #6d4fc7; --build-bg: #efe9fb;
+  --media: #c65f2d; --media-bg: #fbeadf;
+  --write: #2a6ea0; --write-bg: #e4f0f8;
+  --teach: #2e7d4f; --teach-bg: #e5f4ea;
+  --life: #a3852a; --life-bg: #f8f0dd;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; padding: 0 0 60px; overflow-x: hidden;
+  background: var(--paper); color: var(--ink);
+  font: 16px/1.6 Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+}
+.hero {
+  padding: 56px 24px 40px;
+  background:
+    radial-gradient(1200px 300px at 15% -10%, rgba(109,79,199,0.10), transparent 60%),
+    radial-gradient(1200px 300px at 85% -10%, rgba(198,95,45,0.10), transparent 60%);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero h1 {
+  font-size: 40px; margin: 0 0 8px; letter-spacing: -0.01em; font-weight: 400;
+  position: relative;
+}
+.hero .wave {
+  display: inline-block;
+  animation: wave 2.4s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.hero .kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--sub);
+  margin: 0 0 14px; font-weight: 600;
+}
+.hero p.sub {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--sub); font-size: 15px; margin: 0 auto; max-width: 460px;
+}
+
+/* floating confetti bits drifting across the hero */
+.confetti {
+  position: absolute; top: -10px; font-size: 18px; pointer-events: none;
+  animation: fall linear infinite;
+  opacity: 0.85;
+}
+@keyframes fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(220px) rotate(360deg); opacity: 0; }
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+.stats {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin: -26px 0 44px; position: relative; z-index: 2;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 18px; min-width: 96px; text-align: center;
+  box-shadow: 0 2px 10px rgba(60,45,20,0.05);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.stat:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 8px 20px rgba(60,45,20,0.12); }
+.stat b { display: block; font-size: 26px; line-height: 1.1; font-family: Georgia, serif; }
+.stat span { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--sub); font-weight: 600; }
+.stat.build b { color: var(--build); } .stat.media b { color: var(--media); }
+.stat.write b { color: var(--write); } .stat.teach b { color: var(--teach); } .stat.life b { color: var(--life); }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; align-items: center; justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button.f {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  padding: 7px 16px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  font-family: inherit; font-weight: 600; transition: all .15s;
+}
+button.f:hover { border-color: #c9bfaf; transform: translateY(-1px) scale(1.03); }
+button.f.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+button.f.on.build { background: var(--build); border-color: var(--build); }
+button.f.on.media { background: var(--media); border-color: var(--media); }
+button.f.on.write { background: var(--write); border-color: var(--write); }
+button.f.on.teach { background: var(--teach); border-color: var(--teach); }
+button.f.on.life { background: var(--life); border-color: var(--life); }
+.search {
+  flex: 1; min-width: 160px; max-width: 220px; padding: 8px 14px; border: 1px solid var(--line);
+  border-radius: 999px; font-size: 13px; font-family: inherit; background: var(--card); color: var(--ink);
+}
+.search:focus { outline: none; border-color: var(--ink); }
+
+.era { margin-bottom: 50px; position: relative; }
+.era-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+.era-year {
+  font-size: 34px; font-weight: 400; letter-spacing: -0.02em;
+  background: linear-gradient(180deg, var(--ink), #4a4038); -webkit-background-clip: text; background-clip: text;
+}
+.era-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--sub); font-weight: 700;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card);
+}
+.era-note { color: var(--sub); font-size: 14.5px; margin: 2px 0 20px; font-style: italic; }
+.era-gif { font-size: 26px; margin-left: 2px; display: inline-block; }
+
+.rail { position: relative; padding-left: 28px; }
+.rail::before {
+  content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(180deg, var(--line), transparent);
+}
+.item {
+  position: relative; margin-bottom: 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 13px 16px 13px 18px; box-shadow: 0 1px 4px rgba(60,45,20,0.03);
+  border-left: 4px solid var(--line);
+  transition: transform .15s, box-shadow .15s;
+  opacity: 0; transform: translateY(8px);
+  animation: rise .5s ease forwards;
+}
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+.item:hover { transform: translateX(2px); box-shadow: 0 4px 14px rgba(60,45,20,0.08); }
+.item::before {
+  content: ''; position: absolute; left: -25px; top: 19px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--sub); border: 2px solid var(--paper);
+}
+.item.build { border-left-color: var(--build); } .item.build::before { background: var(--build); }
+.item.media { border-left-color: var(--media); } .item.media::before { background: var(--media); }
+.item.write { border-left-color: var(--write); } .item.write::before { background: var(--write); }
+.item.teach { border-left-color: var(--teach); } .item.teach::before { background: var(--teach); }
+.item.life  { border-left-color: var(--life); }  .item.life::before  { background: var(--life); }
+.item.major { padding-top: 15px; padding-bottom: 15px; }
+.item.major::before { animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0.15); }
+  50% { box-shadow: 0 0 0 5px rgba(0,0,0,0); }
+}
+.item-title { font-size: 16px; }
+.item.major .item-title { font-size: 17.5px; font-weight: 700; }
+.item-title a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: 0.92; }
+.item-title a:hover { opacity: 1; }
+.tag {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; padding: 2px 9px; border-radius: 999px; margin-right: 9px; vertical-align: 2px;
+}
+.tag.build { background: var(--build-bg); color: var(--build); }
+.tag.media { background: var(--media-bg); color: var(--media); }
+.tag.write { background: var(--write-bg); color: var(--write); }
+.tag.teach { background: var(--teach-bg); color: var(--teach); }
+.tag.life  { background: var(--life-bg);  color: var(--life); }
+.tag .ic { display: inline-block; animation: spinIn .6s ease; }
+@keyframes spinIn { from { transform: rotate(-60deg) scale(0.4); opacity: 0; } to { transform: rotate(0) scale(1); opacity: 1; } }
+
+.major .tag .ic { animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+.hidden { display: none; }
+.empty { color: var(--sub); font-style: italic; padding: 40px 0; text-align: center; font-family: -apple-system, sans-serif; }
+footer {
+  max-width: 760px; margin: 50px auto 0; padding: 22px 20px 0; border-top: 1px solid var(--line);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px; color: var(--sub); text-align: center;
+}
+footer .legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 10px; }
+footer .legend span { display: inline-flex; align-items: center; gap: 5px; }
+footer .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot.build { background: var(--build); } .dot.media { background: var(--media); }
+.dot.write { background: var(--write); } .dot.teach { background: var(--teach); } .dot.life { background: var(--life); }
+footer .home-link { display: inline-block; margin-top: 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+footer .home-link:hover { border-color: var(--ink); }
+
+@media (max-width: 560px) {
+  .hero { padding: 40px 16px 60px; }
+  .hero h1 { font-size: 30px; }
+  .hero p.sub { font-size: 14px; max-width: 320px; }
+  .wrap { padding: 0 14px; }
+  .stats { margin-top: -40px; gap: 8px; }
+  .stat { min-width: 0; flex: 1 1 30%; padding: 10px 8px; }
+  .stat b { font-size: 21px; }
+  .stat span { font-size: 9px; }
+  .controls { gap: 6px; }
+  button.f { padding: 7px 12px; font-size: 12.5px; }
+  .search { flex-basis: 100%; max-width: 100%; order: 10; }
+  .era-year { font-size: 27px; }
+  .era-label { font-size: 10px; padding: 3px 9px; }
+  .rail { padding-left: 20px; }
+  .item { padding: 11px 12px 11px 14px; border-radius: 10px; }
+  .item::before { left: -18px; width: 8px; height: 8px; }
+  .item-title { font-size: 14.5px; line-height: 1.5; }
+  .item.major .item-title { font-size: 15.5px; }
+  .tag { font-size: 9.5px; padding: 2px 7px; margin-right: 6px; display: inline-block; margin-bottom: 3px; }
+  footer .legend { flex-direction: column; gap: 8px; align-items: center; }
+}
+
+@media (max-width: 380px) {
+  .stat { flex-basis: 45%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .wave, .confetti, .item, .item.major::before, .tag .ic, .major .tag .ic {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <p class="kicker">The Story So Far</p>
+  <h1><span class="wave">👋</span> Darrell J. Wells</h1>
+  <p class="sub">Ten years of building, writing, performing, and shipping — one line at a time.</p>
+</div>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <button class="f on" data-t="all">All</button>
+    <button class="f" data-t="build">🚀 Build</button>
+    <button class="f" data-t="media">🎙️ Media</button>
+    <button class="f" data-t="write">📚 Write</button>
+    <button class="f" data-t="teach">🎓 Teach</button>
+    <button class="f" data-t="life">🌱 Life</button>
+    <input class="search" id="q" placeholder="Search…">
+  </div>
+
+  <div id="timeline"></div>
+</div>
+
+<footer>
+  <div class="legend">
+    <span><i class="dot build"></i>Build — companies, products, systems</span>
+    <span><i class="dot media"></i>Media — music, film, radio, podcast</span>
+    <span><i class="dot write"></i>Write — books, papers, frameworks, scripts</span>
+    <span><i class="dot teach"></i>Teach — education, speaking, curriculum</span>
+    <span><i class="dot life"></i>Life — personal milestones</span>
+  </div>
+  Click any milestone to open the source.
+  <br>
+  <a class="home-link" href="index.html">← Back home</a>
+</footer>
+
+<script>
+const ICONS = { build: "🚀", media: "🎙️", write: "📚", teach: "🎓", life: "🌱" };
+const NAMES = { build: "Build", media: "Media", write: "Write", teach: "Teach", life: "Life" };
+const ERA_GIFS = {
+  "2016": "🎓", "2017–2019": "🚐", "2020": "🌲", "2023": "💧",
+  "2024": "🏢", "2025": "🎬", "2026": "📈"
+};
+
+const DATA = [
+  { year: "2016", label: "Foundation", note: "Trade school. Learn the craft.", items: [
+    { t: "Graduated Full Sail University — Audio Production", track: "teach", major: true }
+  ]},
+  { year: "2017–2019", label: "The Road", note: "Freelance years. Learning by doing, across the country.", items: [
+    { t: "Traveled the U.S. as a freelance Audio Engineer", track: "media", major: true }
+  ]},
+  { year: "2020", label: "Ground", note: "", items: [
+    { t: "Purchased first piece of land in Oregon", track: "life", major: true }
+  ]},
+  { year: "2023", label: "Reset", note: "Faith and formal skills.", items: [
+    { t: "Baptized in Portland", track: "life" },
+    { t: "Google Digital Marketing Certificate", track: "teach" }
+  ]},
+  { year: "2024", label: "First Company", note: "Founded, led a team, wrote the book.", items: [
+    { t: "Founded ContentCvmp", track: "build", major: true },
+    { t: "Built and led first team of five", track: "build" },
+    { t: "UPenn Positive Psychology Certificate", track: "teach" },
+    { t: "Interviewed on Mile High Sports Radio — men's mental health", track: "media" },
+    { t: "Completed first 10K race", track: "life" },
+    { t: "Finished writing Real Relationships", track: "write", major: true, url: "https://www.amazon.com/dp/B0GX2ZMXKP" },
+    { t: "Attended GrowthDay with Brendon Burchard", track: "teach" }
+  ]},
+  { year: "2025", label: "Public", note: "The year the work went outward — stage, radio, screen, classroom.", items: [
+    { t: "Launched Real Life w/ DJ Wells podcast", track: "media", major: true },
+    { t: "Interviewed multiple times on KGNU Radio", track: "media" },
+    { t: "First commercial radio play — \"In A Dream\"", track: "media", major: true },
+    { t: "Launched Road To Coachella YouTube series", track: "media", major: true, url: "https://youtu.be/nEkYze4j2oI" },
+    { t: "Presented at the XR & AI Education Summit", track: "teach" },
+    { t: "Performed at Hawkins High School (Los Angeles)", track: "media" },
+    { t: "Invited to Ralph Johnson's home in LA", track: "media" },
+    { t: "Production Assistant on DaBaby's Him & Her shoot", track: "media" },
+    { t: "Filmed with Kevin Garnett for Road To Coachella", track: "media" },
+    { t: "Director of Education at Soapbox VR", track: "teach", major: true },
+    { t: "Produced curriculum and performances for Soapbox VR", track: "teach" },
+    { t: "Taught myself low-code and AI engineering", track: "build", major: true },
+    { t: "Delivered marketing strategy for FlowVR", track: "build" },
+    { t: "Rebranded Eurasia SportAkademie", track: "build" },
+    { t: "Built Eurasia SportAkademie infrastructure — CRM, check-in, marketing, ops", track: "build" },
+    { t: "Audio Director — Beneath the Roots of Plenty", track: "media" },
+    { t: "Invited to Walter Greenleaf's home in Cupertino", track: "life" }
+  ]},
+  { year: "2026", label: "Compounding", note: "Published author. Second company. Products shipping.", items: [
+    { t: "Published Real Relationships on Amazon", track: "write", major: true, url: "https://www.amazon.com/dp/B0GX2ZMXKP" },
+    { t: "Founded AOS Tech Agency", track: "build", major: true },
+    { t: "Landed first AI Engineering coaching client", track: "build", major: true },
+    { t: "Launched TAPP — App Cards", track: "build", major: true, url: "https://app.notion.com/p/3a4d0f2f4cd581aba407d462da3979bc" },
+    { t: "Architected a Multi-Agent Platform & Runtime", track: "build", url: "https://app.notion.com/p/388d0f2f4cd581ea87adf11919c6a9f6" },
+    { t: "Created Agent School", track: "teach", major: true, url: "https://jumbled-cement-d3f.notion.site/AGENT-SCHOOL-Future-Business-Agentic-Commerce-Academy-389d0f2f4cd58140af05e08bc1b1e824" },
+    { t: "Founded AI School of America / AI School of Dubai", track: "teach", major: true, url: "https://jumbled-cement-d3f.notion.site/AI-School-of-Dubai-Master-Vision-Program-Architecture-38ad0f2f4cd581288f32d664cbc6b656" },
+    { t: "Developed NEWWWORLD + pitch deck", track: "build", url: "https://newwworld.netlify.app" },
+    { t: "Invented REWs — Research Experience Websites", track: "build", major: true },
+    { t: "Developed SEED — world's first idea marketplace", track: "build", url: "https://theseedapp.netlify.app" },
+    { t: "Wrote THE AI-EMPATHY FRAMEWORK™", track: "write", major: true, url: "https://app.notion.com/p/3afd0f2f4cd5801795aacf4dba4eff98" },
+    { t: "Wrote THE MAXIMUM HUMAN LIFESPAN BLUEPRINT", track: "write", major: true, url: "https://app.notion.com/p/3afd0f2f4cd581d8899ae98d089cbc34" },
+    { t: "Co-founded Superhuman Industries (with Alec Adabra)", track: "build", major: true, url: "https://app.notion.com/p/3afd0f2f4cd581f0a7afe2115376466a" },
+    { t: "Drafted 12 GATES — Harvest Hosts for Physical Access", track: "build", url: "https://app.notion.com/p/3afd0f2f4cd58164921ec3ea3f8ebcc6" },
+    { t: "Shipped The Happiness Code (FILE 00H) + 2 upsell packs", track: "write", major: true, url: "https://app.notion.com/p/3afd0f2f4cd581e098f4d09137269b58" }
+  ]}
+];
+
+let filter = "all", query = "";
+
+function stats() {
+  const counts = { build: 0, media: 0, write: 0, teach: 0, life: 0 };
+  let total = 0;
+  DATA.forEach(e => e.items.forEach(i => { counts[i.track]++; total++; }));
+  const el = document.getElementById("stats");
+  el.innerHTML = `<div class="stat"><b>${total}</b><span>Milestones</span></div>` +
+    Object.keys(counts).map(k => `<div class="stat ${k}"><b>${counts[k]}</b><span>${NAMES[k]}</span></div>`).join("");
+}
+
+function render() {
+  const tl = document.getElementById("timeline");
+  let html = "", shown = 0;
+  DATA.forEach(era => {
+    const items = era.items.filter(i =>
+      (filter === "all" || i.track === filter) &&
+      (!query || i.t.toLowerCase().includes(query))
+    );
+    if (!items.length) return;
+    shown += items.length;
+    const gif = ERA_GIFS[era.year] ? `<span class="era-gif">${ERA_GIFS[era.year]}</span>` : "";
+    html += `<div class="era"><div class="era-head"><span class="era-year">${era.year}</span><span class="era-label">${era.label}</span>${gif}</div>`;
+    if (era.note) html += `<p class="era-note">${era.note}</p>`;
+    html += `<div class="rail">` + items.map((i, idx) => {
+      const label = i.url ? `<a href="${i.url}" target="_blank" rel="noopener">${i.t} ↗</a>` : i.t;
+      const delay = Math.min(idx * 0.05, 0.5);
+      return `<div class="item ${i.track}${i.major ? " major" : ""}" style="animation-delay:${delay}s">
+        <div class="item-title"><span class="tag ${i.track}"><span class="ic">${ICONS[i.track]}</span> ${NAMES[i.track]}</span>${label}</div>
+      </div>`;
+    }).join("") + `</div></div>`;
+  });
+  tl.innerHTML = shown ? html : `<div class="empty">Nothing matches that filter. 🕵️</div>`;
+}
+
+document.querySelectorAll("button.f").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("button.f").forEach(x => x.classList.remove("on", "build", "media", "write", "teach", "life"));
+  b.classList.add("on");
+  if (b.dataset.t !== "all") b.classList.add(b.dataset.t);
+  filter = b.dataset.t;
+  render();
+}));
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.toLowerCase().trim(); render(); });
+
+// light confetti drifting through the hero, built from emoji so nothing external has to load
+const CONFETTI_EMOJI = ["🚀", "🎉", "📚", "🎙️", "🌱", "🎓", "✨"];
+const hero = document.getElementById("hero");
+for (let i = 0; i < 10; i++) {
+  const c = document.createElement("span");
+  c.className = "confetti";
+  c.textContent = CONFETTI_EMOJI[i % CONFETTI_EMOJI.length];
+  c.style.left = (i * 10 + Math.random() * 6) + "%";
+  c.style.animationDuration = (5 + (i % 4)) + "s";
+  c.style.animationDelay = (i * 0.6) + "s";
+  hero.appendChild(c);
+}
+
+stats();
+render();
+</script>
+</body>
+</html>
