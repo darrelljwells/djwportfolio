@@ -261,7 +261,8 @@ a{color:inherit}
   .hire-quote{bottom:80px;font-size:11px}
 }
 @media (max-height:840px) and (min-width:1101px){
-  .skill .chips,.tool .yrs,.tool .meter{display:none}
+  .skill .chips{display:none}
+  .tool .meter{margin-top:2px}
   .skills-grid .card{padding:12px 15px}
   .skills-grid{gap:10px}
   .tool,.side-item{padding:9px 11px;gap:3px}
@@ -402,14 +403,14 @@ a{color:inherit}
         </article>
 
         <article class="card tools" style="--i:6">
-          <div class="card-label"><h3>The Rig</h3><span class="chip">5+ yrs each</span></div>
+          <div class="card-label"><h3>The Rig</h3><span class="chip">years on the gear</span></div>
           <div class="tool-grid" id="toolGrid">
             <div class="tool"><span class="yrs">5+ YRS</span><b>Avid<small>S6L · Pro Tools</small></b><span class="l">S6L on festival stages. Pro Tools for dialogue edits and final film mixes.</span><div class="meter"></div></div>
-            <div class="tool"><span class="yrs">5+ YRS</span><b>Allen &amp; Heath<small>dLive</small></b><span class="l">Routing and mixing multi-stage festivals.</span><div class="meter"></div></div>
-            <div class="tool"><span class="yrs">5+ YRS</span><b>Yamaha<small>QL Series</small></b><span class="l">Live mixing for festival stages and high-volume venues.</span><div class="meter"></div></div>
-            <div class="tool"><span class="yrs">5+ YRS</span><b>QLab<small>Show playback</small></b><span class="l">Cue-based playback for festival and venue shows.</span><div class="meter"></div></div>
-            <div class="tool"><span class="yrs">5+ YRS</span><b>Ableton Live<small>Playback &amp; production</small></b><span class="l">Playback rigs and music production.</span><div class="meter"></div></div>
-            <div class="tool"><span class="yrs">SYSTEMS</span><b>Signal &amp; RF<small>Networked audio</small></b><span class="l">Dante networking, multi-channel RF, and wireless coordination.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">2+ YRS</span><b>Allen &amp; Heath<small>dLive</small></b><span class="l">Routing and mixing multi-stage festivals.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">2+ YRS</span><b>Yamaha<small>QL Series</small></b><span class="l">Live mixing for festival stages and high-volume venues.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">2+ YRS</span><b>QLab<small>Show playback</small></b><span class="l">Cue-based playback for festival and venue shows.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">1+ YRS</span><b>Ableton Live<small>Playback &amp; production</small></b><span class="l">Playback rigs and music production.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">3+ YRS</span><b>Signal &amp; RF<small>Networked audio</small></b><span class="l">Dante networking, multi-channel RF, and wireless coordination.</span><div class="meter"></div></div>
           </div>
         </article>
 
@@ -730,7 +731,9 @@ $('#mediaGrid').innerHTML = WORK.map((w, i) => `
 
 // meters on tool tiles
 $$('.tool .meter').forEach(m => {
-  m.innerHTML = Array.from({ length: 12 }, (_, k) => `<i style="--k:${k}" class="${k < 10 ? 'on' : ''} ${k >= 7 ? 'w' : ''} ${k >= 9 ? 'r' : ''}"></i>`).join('');
+  const yrs = parseInt(m.closest('.tool').querySelector('.yrs').textContent, 10) || 1;
+  const lit = Math.min(12, yrs * 2 + 1);
+  m.innerHTML = Array.from({ length: 12 }, (_, k) => `<i style="--k:${k}" class="${k < lit ? 'on' : ''} ${k >= 7 ? 'w' : ''} ${k >= 9 ? 'r' : ''}"></i>`).join('');
 });
 
 // waveform divider
