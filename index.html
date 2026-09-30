@@ -77,13 +77,10 @@ a{color:inherit}
 .contact-icon::after{content:attr(data-tooltip);position:absolute;bottom:48px;left:50%;translate:-50% 4px;background:rgba(20,20,24,.85);backdrop-filter:blur(10px);border:1px solid var(--line);color:#fff;padding:5px 9px;border-radius:8px;font-size:10.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s var(--ease);text-transform:lowercase;letter-spacing:.4px}
 .contact-icon:hover::after,.contact-icon:focus-visible::after{opacity:1;translate:-50% 0}
 
-/* ============ TEAR ============ */
-.tear{position:fixed;inset:0;z-index:10;pointer-events:none}
-.tear-half{position:absolute;inset:0;will-change:transform;filter:drop-shadow(0 0 1.2px rgba(255,236,210,.95)) drop-shadow(0 0 16px rgba(255,170,80,.5))}
-.tear-clip{position:absolute;inset:0;overflow:hidden}
-.tear-clip .home{position:absolute}
-.seam{position:absolute;inset:0;width:100%;height:100%}
-
+/* ============ WIPE ============ */
+.tear{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.wipe-ring{position:absolute;border-radius:50%;will-change:transform,opacity;box-shadow:0 0 0 1.5px rgba(255,217,160,.9),0 0 28px 6px rgba(255,170,80,.45),inset 0 0 40px 8px rgba(255,170,80,.2)}
+.home{transform-origin:50% 50%}
 /* ============ STAGE ============ */
 .stage{position:fixed;inset:0;z-index:5}
 .stage[hidden]{display:none}
@@ -126,7 +123,7 @@ a{color:inherit}
 .chip.dim{border-color:var(--line);color:var(--ink-2);background:rgba(255,255,255,.04)}
 .card-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(8px,1.4vh,14px)}
 .stagger>*{opacity:0;transform:translateY(14px)}
-.stage.is-in .stagger>*{animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*45ms + 180ms)}
+.stage.is-in .stagger>*{animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*45ms + 380ms)}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* skills */
@@ -337,6 +334,8 @@ a{color:inherit}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></a>
     <a href="https://youtube.com/@darrelljavan" target="_blank" rel="noopener" class="contact-icon" data-tooltip="youtube" aria-label="YouTube">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+    <a href="assets/darrell-wells-audio-resume.pdf" download class="contact-icon" data-tooltip="resume" aria-label="Download resume">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></a>
     <a href="timeline.html" class="contact-icon" data-tooltip="timeline" aria-label="Timeline">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></a>
   </div>
@@ -471,6 +470,7 @@ a{color:inherit}
             <a class="btn primary" href="timeline.html">Full timeline
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn" href="story.html">The long version</a>
+            <a class="btn" href="assets/darrell-wells-audio-resume.pdf" download>Resume PDF</a>
           </div>
         </article>
         <article class="card story-body" style="--i:1">
@@ -513,6 +513,8 @@ a{color:inherit}
         <article class="card contact" style="--i:3">
           <a class="row" href="tel:3863694968"><span><small>Call</small><b>386-369-4968</b></span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="row" href="assets/darrell-wells-audio-resume.pdf" download><span><small>Resume</small><b>Download PDF</b></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
           <a class="row" href="mailto:darrell@darrelljwells.com"><span><small>Email</small><b>darrell@darrelljwells.com</b></span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
@@ -703,8 +705,8 @@ const WORK = [
   { id: 'coachella', title: 'Road To Coachella, Ep. 2', kind: 'Show episode', role: 'Mixing · Producer', yt: 'nEkYze4j2oI',
     desc: 'A Road To Coachella show episode built end to end: audio mixing and engineering, producing, creative direction, and the edit.',
     tags: ['Mixing', 'Producer', 'Creative Direction', 'Editing'], links: [['Watch on YouTube', 'https://youtu.be/nEkYze4j2oI']] },
-  { id: 'reallife', title: 'Real Life: The Secret Life Of Dan', kind: 'Studio podcast', role: 'Production Lead', yt: 'FwA0-UIW0Ic', start: 98,
-    desc: 'An episode of Real Life, the studio podcast Darrell J. Wells built and produces. Production lead across audio mixing and engineering, producing, creative direction, and editing.',
+  { id: 'reallife', title: 'Real Life w/ DJ Wells: The Secret Life Of Dan', kind: 'Studio podcast', role: 'Production Lead', yt: 'FwA0-UIW0Ic', start: 98,
+    desc: 'An episode of Real Life w/ DJ Wells, the studio podcast Darrell J. Wells built and produces. Production lead across audio mixing and engineering, producing, creative direction, and editing.',
     tags: ['Podcast', 'Mixing', 'Production Lead', 'Editing'], links: [['Watch on YouTube', 'https://youtu.be/FwA0-UIW0Ic?t=98']] },
   { id: 'celsius', title: 'Celsius Spec Ad', kind: 'Spec commercial', role: 'Sound Designer · Model', thumb: 'assets/work/celsius-1.jpg',
     desc: 'A spec ad for Celsius, with Darrell J. Wells designing the sound and stepping in front of the lens as the model.',
@@ -760,7 +762,7 @@ const META = {
   story: ['CH 03 / Story', 'The long way to the mix.'],
   about: ['Info / About', 'Nice to meet you.']
 };
-const S = { open: null, busy: false, pushed: false, pts: null, trigger: null, cooldown: 0 };
+const S = { open: null, busy: false, pushed: false, origin: null, trigger: null, cooldown: 0 };
 
 function setSection(name) {
   $$('.section', stage).forEach(s => s.hidden = s.dataset.section !== name);
@@ -772,102 +774,56 @@ function setSection(name) {
   $('.stage-inner').scrollTop = 0;
 }
 
-function tearPoints(x0) {
-  const H = innerHeight, pts = [[x0, -4]];
-  let x = x0, y = 0;
-  while (y < H) {
-    y += 9 + Math.random() * 20;
-    x += (Math.random() - .5) * 22;
-    x = x0 + clamp(x - x0, -46, 46);
-    pts.push([x + (Math.random() - .5) * 7, Math.min(y, H + 4)]);
-  }
-  return pts;
+function hideStage() {
+  stage.hidden = true; stage.classList.remove('is-in');
+  stage.style.clipPath = '';
+  stage.getAnimations({ subtree: true }).forEach(a => a.cancel());
 }
 
-function cloneHome() {
-  const c = home.cloneNode(true);
-  c.removeAttribute('id');
-  c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-  c.querySelectorAll('.is-charging').forEach(e => e.classList.remove('is-charging'));
-  c.style.visibility = 'visible';
-  c.removeAttribute('inert');
-  return c;
+// circle wipe: the inside pages bloom out of whatever you hovered
+function ring(x, y, R, open) {
+  const el = document.createElement('div');
+  el.className = 'wipe-ring';
+  Object.assign(el.style, { left: `${x - R}px`, top: `${y - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
+  tear.appendChild(el);
+  const k = open
+    ? [{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(.85)', opacity: .9, offset: .8 }, { transform: 'scale(1)', opacity: 0 }]
+    : [{ transform: 'scale(1)', opacity: 0 }, { transform: 'scale(.2)', opacity: 1, offset: .75 }, { transform: 'scale(0)', opacity: 0 }];
+  el.animate(k, { duration: open ? 900 : 720, easing: open ? 'cubic-bezier(.7,0,.2,1)' : 'cubic-bezier(.5,0,.4,1)', fill: 'forwards' })
+    .finished.then(() => el.remove());
 }
 
-function buildHalves(pts) {
-  const W = innerWidth, H = innerHeight;
-  const seam = pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',');
-  const polyL = `polygon(-10px -10px,${seam},-10px ${H + 10}px)`;
-  const polyR = `polygon(${W + 10}px -10px,${seam},${W + 10}px ${H + 10}px)`;
-  tear.innerHTML = '';
-  const make = poly => {
-    const half = document.createElement('div'); half.className = 'tear-half';
-    const clip = document.createElement('div'); clip.className = 'tear-clip';
-    clip.style.clipPath = poly; clip.style.webkitClipPath = poly;
-    clip.appendChild(cloneHome()); half.appendChild(clip); tear.appendChild(half);
-    return half;
-  };
-  return [make(polyL), make(polyR)];
-}
-
-function frames(side) {
-  const W = innerWidth, H = innerHeight, s = side === 'L' ? -1 : 1;
-  return [
-    { transform: 'translate3d(0,0,0) rotate(0deg)' },
-    { transform: `translate3d(${s * 7}px,-3px,0) rotate(${s * .5}deg)`, offset: .16 },
-    { transform: `translate3d(${s * W * .66}px,${H * .05}px,0) rotate(${s * 7}deg)` }
-  ];
-}
-
-function seamFlash(pts) {
-  const svg = `<svg class="seam" viewBox="0 0 ${innerWidth} ${innerHeight}"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#ffd9a0" stroke-width="1.6" style="filter:drop-shadow(0 0 6px #ffb547)"/></svg>`;
-  tear.innerHTML = svg;
-  const el = tear.firstElementChild;
-  return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }).finished.then(() => tear.innerHTML = '');
-}
-
-async function ripOpen(x) {
+async function wipeOpen(x, y) {
   stage.hidden = false;
-  root.style.setProperty('--dummy', '0');
   requestAnimationFrame(() => stage.classList.add('is-in'));
   if (reduced) {
     home.style.visibility = 'hidden';
     await stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished;
     return;
   }
-  S.pts = tearPoints(x);
-  const [L, R] = buildHalves(S.pts);
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20;
+  S.origin = [x, y];
+  ring(x, y, R, true);
+  home.animate([{ transform: 'none', filter: 'brightness(1)' }, { transform: 'scale(.94)', filter: 'brightness(.6)' }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+  await stage.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)' }).finished;
   home.style.visibility = 'hidden';
-  const inner = $('.stage-inner');
-  inner.animate([{ opacity: 0, transform: 'scale(.965)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 160, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-  const opt = { duration: 950, easing: 'cubic-bezier(.62,0,.26,1)', fill: 'forwards' };
-  L.style.transformOrigin = '0% 100%'; R.style.transformOrigin = '100% 100%';
-  await Promise.all([L.animate(frames('L'), opt).finished, R.animate(frames('R'), opt).finished]);
-  tear.innerHTML = '';
+  home.getAnimations().forEach(a => a.cancel());
 }
 
-function hideStage() {
-  stage.hidden = true; stage.classList.remove('is-in');
-  stage.getAnimations({ subtree: true }).forEach(a => a.cancel());
-}
-async function ripClose() {
+async function wipeClose() {
   if (reduced) {
     await stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).finished;
     home.style.visibility = '';
     hideStage();
     return;
   }
-  if (!S.pts || S.pts[S.pts.length - 1][1] < innerHeight) S.pts = tearPoints(innerWidth / 2);
-  const [L, R] = buildHalves(S.pts);
-  L.style.transformOrigin = '0% 100%'; R.style.transformOrigin = '100% 100%';
-  const opt = { duration: 720, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards', direction: 'reverse' };
-  $('.stage-inner').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
-  await Promise.all([L.animate(frames('L'), opt).finished, R.animate(frames('R'), opt).finished]);
+  const [x, y] = S.origin || [innerWidth / 2, innerHeight / 2];
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20;
   home.style.visibility = '';
+  home.animate([{ transform: 'scale(.94)', filter: 'brightness(.6)' }, { transform: 'none', filter: 'brightness(1)' }], { duration: 720, easing: 'cubic-bezier(.5,0,.4,1)' });
+  ring(x, y, R, false);
+  await stage.animate([{ clipPath: `circle(${R}px at ${x}px ${y}px)` }, { clipPath: `circle(0px at ${x}px ${y}px)` }], { duration: 720, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'forwards' }).finished;
   hideStage();
-  // tiny slam as the halves meet
-  home.animate([{ transform: 'scale(1.006)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  await seamFlash(S.pts);
 }
 
 async function openStage(name, trigger) {
@@ -876,10 +832,10 @@ async function openStage(name, trigger) {
   if (S.busy || performance.now() < S.cooldown) return;
   S.busy = true; S.trigger = trigger || null;
   setSection(name);
-  let x = innerWidth / 2;
-  if (trigger) { const r = trigger.getBoundingClientRect(); x = innerWidth / 2 + ((r.left + r.width / 2) - innerWidth / 2) * .35; }
+  let x = innerWidth / 2, y = innerHeight / 2;
+  if (trigger) { const r = trigger.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
   home.setAttribute('inert', '');
-  await ripOpen(x);
+  await wipeOpen(x, y);
   S.open = name; S.busy = false;
   if (location.hash !== '#' + name) { history.pushState({ s: name }, '', '#' + name); S.pushed = true; }
   $('#stageTitle').focus({ preventScroll: true });
@@ -890,7 +846,7 @@ async function closeStage(fromPop) {
   S.busy = true;
   if (!$('#sheet').hidden) closeSheet(true);
   $$('.stage-inner').forEach(el => el.getAnimations().forEach(a => a.cancel()));
-  await ripClose();
+  await wipeClose();
   home.removeAttribute('inert');
   S.open = null; S.busy = false; S.cooldown = performance.now() + 700;
   if (!fromPop) {
@@ -900,7 +856,7 @@ async function closeStage(fromPop) {
   if (S.trigger) S.trigger.focus({ preventScroll: true });
 }
 
-// hover intent: hover to charge, it rips open. click or tap opens instantly
+// hover intent: hover to charge, then it wipes open. click or tap opens instantly
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 $$('[data-open]', home).forEach(el => {
   let timer;
@@ -924,7 +880,7 @@ addEventListener('popstate', () => {
   if (META[h]) { S.open ? setSection(h) : openStage(h); }
   else if (S.open) { S.pushed = false; closeStage(true); }
 });
-// deep links (#work etc.) rip open shortly after load
+// deep links (#work etc.) open shortly after load
 if (META[location.hash.slice(1)]) setTimeout(() => openStage(location.hash.slice(1)), 700);
 
 /* =========================================================
