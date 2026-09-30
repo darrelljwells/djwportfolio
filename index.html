@@ -1,850 +1,981 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darrell J. Wells</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            background: #000;
-            color: #fff;
-            overflow: hidden;
-            height: 100vh;
-            cursor: crosshair;
-        }
-
-        /* Header with name and question mark */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 20px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .name-container {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .name {
-            font-size: 16px;
-            font-weight: normal;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-            color: #fff;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-        }
-
-        .name:hover {
-            opacity: 0.7;
-        }
-
-        .location {
-            font-size: 12px;
-            color: #666;
-            margin-top: 2px;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-        }
-
-        .hire-quote {
-            position: fixed;
-            bottom: 78px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 11px;
-            color: #555;
-            font-style: italic;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-            text-align: center;
-            z-index: 999;
-            pointer-events: none;
-        }
-
-        .info-button {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: transparent;
-            border: 1px solid #fff;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .info-button:hover {
-            background: #fff;
-            color: #000;
-        }
-
-        /* Contact Icons at Bottom */
-        .contact-icons {
-            position: fixed;
-            bottom: 25px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
-            max-width: 90vw;
-            z-index: 1000;
-        }
-
-        .contact-icon {
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            text-decoration: none;
-            color: #fff;
-            border: 1px solid #333;
-            background: #111;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .contact-icon:hover {
-            border-color: #fff;
-            background: #222;
-            transform: translateY(-2px);
-        }
-
-        .contact-icon.instagram {
-            border-radius: 8px;
-        }
-
-        .contact-icon.email {
-            border-radius: 4px;
-        }
-
-        .contact-icon.phone {
-            border-radius: 50%;
-        }
-
-        /* Tooltip for contact icons */
-        .contact-icon::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 45px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #222;
-            color: #fff;
-            padding: 5px 8px;
-            border-radius: 4px;
-            font-size: 10px;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-        }
-
-        .contact-icon:hover::after {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Main content area */
-        .main-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            position: relative;
-        }
-
-        .nav-container {
-            text-align: center;
-        }
-
-        .main-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .nav-link {
-            font-size: 18px;
-            color: #fff;
-            text-decoration: none;
-            text-transform: lowercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            padding: 10px 0;
-        }
-
-        .nav-link::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 1px;
-            background: #fff;
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::before {
-            width: 100%;
-        }
-
-        .nav-link:hover {
-            opacity: 0.7;
-        }
-
-        /* About section */
-        .about-section {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 2000;
-            display: none;
-            padding: 80px 40px 40px;
-            overflow-y: auto;
-        }
-
-        .about-section.active {
-            display: block;
-        }
-
-        .about-content {
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.8;
-        }
-
-        .close-button {
-            position: fixed;
-            top: 20px;
-            right: 25px;
-            width: 20px;
-            height: 20px;
-            background: transparent;
-            border: 1px solid #fff;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 2001;
-        }
-
-        .close-button:hover {
-            background: #fff;
-            color: #000;
-        }
-
-        .about-text {
-            font-size: 16px;
-            color: #ccc;
-            margin-bottom: 20px;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Work and Skills sections */
-        .section {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 2000;
-            display: none;
-            padding: 80px 40px 40px;
-            overflow-y: auto;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        .section-content {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 24px;
-            margin-bottom: 40px;
-            text-transform: lowercase;
-            letter-spacing: 1px;
-            text-align: center;
-        }
-
-        /* Skills grid */
-        .skills-grid {
-            display: grid;
-            gap: 20px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .skill-item {
-            padding: 20px;
-            border: 1px solid #333;
-            background: #111;
-            transition: all 0.3s ease;
-            text-transform: lowercase;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-        }
-
-        .skill-item:hover {
-            border-color: #fff;
-            background: #222;
-        }
-
-        .skill-item.main-skill {
-            border-color: #444;
-            background: #151515;
-        }
-
-        .skill-item.main-skill:hover {
-            border-color: #fff;
-            background: #222;
-        }
-
-        .skill-group-title {
-            font-size: 11px;
-            color: #666;
-            text-transform: lowercase;
-            letter-spacing: 1.5px;
-            margin: 40px auto 16px;
-            max-width: 600px;
-            text-align: left;
-        }
-
-        .skill-group-title:first-of-type {
-            margin-top: 0;
-        }
-
-        .skills-quote {
-            text-align: center;
-            font-size: 13px;
-            font-style: italic;
-            color: #777;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-            margin-top: 40px;
-        }
-
-        /* Work grid */
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 30px;
-        }
-
-        .work-item {
-            border: 1px solid #333;
-            background: #111;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .work-item:hover {
-            border-color: #fff;
-            background: #222;
-        }
-
-        .work-content {
-            padding: 20px;
-        }
-
-        .work-title {
-            font-size: 14px;
-            margin-bottom: 15px;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-            line-height: 1.4;
-        }
-
-        .work-preview {
-            aspect-ratio: 16/9;
-            background: #000;
-            margin-bottom: 15px;
-        }
-
-        .work-preview iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .work-preview.ig {
-            aspect-ratio: auto;
-            display: flex;
-            justify-content: center;
-            max-height: 520px;
-            overflow: hidden;
-        }
-
-        .work-preview.ig iframe {
-            width: 100% !important;
-        }
-
-        .photo-preview {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .photo-preview-link {
-            display: block;
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-
-        .photo-preview-link img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            filter: brightness(0.82);
-            transition: filter 0.3s ease, transform 0.3s ease;
-        }
-
-        .photo-preview-link:hover img {
-            filter: brightness(1);
-            transform: scale(1.03);
-        }
-
-        .play-badge {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            pointer-events: none;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            width: 100%;
-        }
-
-        .photo-grid img {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            object-fit: cover;
-            display: block;
-        }
-
-        .work-roles {
-            color: #666;
-            font-size: 11px;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-            margin: -10px 0 15px;
-        }
-
-        .work-link {
-            color: #666;
-            text-decoration: none;
-            font-size: 12px;
-            text-transform: lowercase;
-            letter-spacing: 0.5px;
-            transition: color 0.3s ease;
-        }
-
-        .work-link:hover {
-            color: #fff;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header {
-                padding: 15px 20px;
-            }
-
-            .name {
-                font-size: 14px;
-            }
-
-            .location {
-                font-size: 11px;
-            }
-
-            .nav-link {
-                font-size: 16px;
-            }
-
-            .section {
-                padding: 60px 20px 20px;
-            }
-
-            .work-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-content {
-                padding: 0 10px;
-            }
-
-            .contact-icons {
-                bottom: 20px;
-                gap: 15px;
-            }
-
-            .contact-icon {
-                width: 32px;
-                height: 32px;
-                font-size: 16px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darrell J. Wells · Audio Engineer &amp; Production Specialist</title>
+<meta name="description" content="Darrell J. Wells, Audio Engineer &amp; Production Specialist. Live sound, festival and venue systems, film audio, and on-set production. 10+ years.">
+<meta property="og:title" content="Darrell J. Wells · Audio Engineer &amp; Production Specialist">
+<meta property="og:description" content="Live sound, festival and venue systems, film audio, and on-set production.">
+<meta name="theme-color" content="#050608">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f5f5f7; --ink-2:rgba(245,245,247,.74); --ink-3:rgba(245,245,247,.5); --ink-4:rgba(245,245,247,.32);
+  --amber:#ffb547; --amber-2:#ff8a3d; --led:#ffc766;
+  --line:rgba(255,255,255,.11); --line-2:rgba(255,255,255,.2);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --glow:#e0855e; --hz:.76;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#050608;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;font-feature-settings:"ss01","cv11"}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ HOME ============ */
+.home{position:fixed;inset:0;overflow:hidden;cursor:crosshair;z-index:1}
+.sky,.sky>*,.sun,.moon,.reflect{position:absolute;inset:0;pointer-events:none}
+.sky-grad{bottom:auto;height:calc(var(--hz)*100%);background:linear-gradient(180deg,var(--c-top,#03040a) 0%,var(--c-mid,#070a16) 55%,var(--c-hor,#0d1224) 100%)}
+.sky-glow{background:radial-gradient(ellipse 60% 45% at calc(var(--sx,.5)*100%) calc(var(--gy,.76)*100%),var(--sunglow,transparent),transparent 70%);mix-blend-mode:screen}
+.stars{width:1px;height:1px;inset:auto;top:0;left:0;border-radius:50%;opacity:var(--starsA,1);transition:opacity 2s}
+.stars.s2{width:2px;height:2px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:calc(var(--starsA,1)*.35)}to{opacity:var(--starsA,1)}}
+.celestial{bottom:auto;height:calc(var(--hz)*100%);overflow:hidden}
+.sun{inset:auto;left:calc(var(--sx,.5)*100%);top:calc(var(--sy,1.2)*100%);width:clamp(44px,4.6vw,70px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,#fffaf0 0 40%,var(--sunc,#ffd9a0) 64%,transparent 71%);
+  box-shadow:0 0 70px 24px var(--sunhalo,rgba(255,180,90,.35)),0 0 180px 60px var(--sunhalo2,rgba(255,150,70,.15))}
+.moon{inset:auto;left:calc(var(--mx,.5)*100%);top:calc(var(--my,1.2)*100%);width:clamp(30px,3.2vw,48px);height:auto;aspect-ratio:1;translate:-50% -50%;opacity:var(--moonA,0);transition:opacity 2s;overflow:visible;filter:drop-shadow(0 0 18px rgba(220,230,255,.35))}
+.horizon{top:calc(var(--hz)*100%);bottom:auto;height:1px;background:linear-gradient(90deg,transparent,var(--hzline,rgba(255,255,255,.08)) calc(var(--sx,.5)*100%),transparent);box-shadow:0 0 18px var(--hzline,transparent)}
+.sea{top:calc(var(--hz)*100%);background:linear-gradient(180deg,var(--c-sea,#05070d),#010203 85%)}
+.reflect{inset:auto;top:0;height:60%;width:clamp(60px,9vw,140px);translate:-50% 0;border-radius:50%;filter:blur(10px);animation:shimmer 3.2s ease-in-out infinite}
+.reflect.sun-r{left:calc(var(--sx,.5)*100%);background:radial-gradient(ellipse 50% 100% at 50% 0,var(--sunc,#ffb070),transparent 70%);opacity:var(--sunRefA,0)}
+.reflect.moon-r{left:calc(var(--mx,.5)*100%);width:clamp(30px,4vw,60px);background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(225,232,255,.9),transparent 70%);opacity:var(--moonRefA,0)}
+@keyframes shimmer{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(.72) scaleY(1.06)}}
+.vignette{background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 50%,rgba(0,0,0,.45))}
+.grain{opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.header{position:absolute;top:0;left:0;right:0;padding:max(22px,env(safe-area-inset-top)) 26px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.name{font-size:16px;font-weight:500;letter-spacing:.2px;text-transform:lowercase;text-decoration:none;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.title-line{font-size:11.5px;color:var(--ink-2);margin-top:3px;text-transform:lowercase;letter-spacing:.3px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.location{font-size:11px;color:var(--ink-3);margin-top:2px;text-transform:lowercase;letter-spacing:.4px;display:flex;align-items:center;gap:6px}
+.location .dot{width:5px;height:5px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.info-button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:all .3s var(--ease)}
+.info-button:hover,.info-button.is-charging{background:#fff;color:#000;border-color:#fff}
+
+.main-nav{position:absolute;inset:0;display:flex;flex-direction:column;gap:30px;align-items:center;justify-content:center;z-index:2}
+.nav-link{position:relative;font-size:19px;letter-spacing:.8px;text-transform:lowercase;color:#fff;padding:6px 4px;text-shadow:0 1px 18px rgba(0,0,0,.35);transition:letter-spacing .4s var(--ease),text-shadow .4s}
+.nav-link::before{content:"";position:absolute;left:-16px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);translate:0 -50%;opacity:0;transition:opacity .3s}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--amber),#fff);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-link:hover,.nav-link:focus-visible{letter-spacing:1.6px;text-shadow:0 0 22px rgba(255,200,120,.55)}
+.nav-link:hover::before,.nav-link:focus-visible::before{opacity:1}
+.nav-link.is-charging::after{transform:scaleX(1);transition:transform .38s linear}
+
+.hire-quote{position:absolute;bottom:84px;left:50%;translate:-50% 0;font-size:11.5px;color:var(--ink-2);font-style:italic;text-transform:lowercase;letter-spacing:.5px;white-space:nowrap;z-index:2;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.contact-icons{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;gap:12px;z-index:3}
+.contact-icon{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .3s var(--ease),background .3s,border-color .3s}
+.contact-icon svg{width:17px;height:17px}
+.contact-icon:hover,.contact-icon:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+.contact-icon::after{content:attr(data-tooltip);position:absolute;bottom:48px;left:50%;translate:-50% 4px;background:rgba(20,20,24,.85);backdrop-filter:blur(10px);border:1px solid var(--line);color:#fff;padding:5px 9px;border-radius:8px;font-size:10.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s var(--ease);text-transform:lowercase;letter-spacing:.4px}
+.contact-icon:hover::after,.contact-icon:focus-visible::after{opacity:1;translate:-50% 0}
+
+/* ============ TEAR ============ */
+.tear{position:fixed;inset:0;z-index:10;pointer-events:none}
+.tear-half{position:absolute;inset:0;will-change:transform;filter:drop-shadow(0 0 1.2px rgba(255,236,210,.95)) drop-shadow(0 0 16px rgba(255,170,80,.5))}
+.tear-clip{position:absolute;inset:0;overflow:hidden}
+.tear-clip .home{position:absolute}
+.seam{position:absolute;inset:0;width:100%;height:100%}
+
+/* ============ STAGE ============ */
+.stage{position:fixed;inset:0;z-index:5}
+.stage[hidden]{display:none}
+.stage-bg{position:absolute;inset:0;background:
+  radial-gradient(1100px 650px at 88% -12%,color-mix(in srgb,var(--glow) 32%,transparent),transparent 62%),
+  radial-gradient(900px 600px at -5% 112%,rgba(255,150,60,.13),transparent 60%),
+  linear-gradient(180deg,#0b0c11,#050608)}
+.stage-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+.stage-inner{position:relative;height:100%;max-width:1380px;margin:0 auto;padding:clamp(16px,2.6vh,30px) clamp(16px,3vw,44px);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:clamp(10px,1.7vh,18px)}
+.stage-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.head-title .eyebrow{margin-bottom:4px}
+.head-title h2{font-family:var(--display);font-size:clamp(22px,2.2vh + 12px,38px);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
+.tabs{justify-self:center;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tab{padding:8px 16px;border-radius:999px;font-size:13px;color:var(--ink-2);text-transform:lowercase;letter-spacing:.3px;transition:all .3s var(--ease)}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.head-right{justify-self:end;display:flex;align-items:center;gap:14px}
+.vu{display:flex;gap:3px;align-items:flex-end;height:22px}
+.vu i{width:3px;border-radius:2px;background:linear-gradient(0deg,#6fe39a 0 55%,var(--led) 55% 82%,#ff5e4d 82%);height:100%;animation:vu 1.1s ease-in-out infinite alternate;transform-origin:bottom}
+.vu i:nth-child(2){animation-duration:.8s}.vu i:nth-child(3){animation-duration:1.3s}.vu i:nth-child(4){animation-duration:.95s}.vu i:nth-child(5){animation-duration:1.5s}
+@keyframes vu{0%{transform:scaleY(.25)}60%{transform:scaleY(.7)}100%{transform:scaleY(.45)}}
+.close{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:all .3s var(--ease)}
+.close:hover{background:#fff;color:#000;transform:rotate(90deg)}
+.wave{width:100%;height:18px;display:block}
+.section{min-height:0;height:100%}
+.section[hidden]{display:none}
+
+/* glass card */
+.card{position:relative;min-height:0;border-radius:24px;padding:clamp(14px,2vh,22px);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 60px -28px rgba(0,0,0,.8);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);overflow:hidden;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--px,50%) var(--py,0%),rgba(255,255,255,.09),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+.lift:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 34px 70px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,181,71,.06)}
+.card h3{font-family:var(--display);font-size:clamp(15px,.8vh + 9px,19px);font-weight:600;letter-spacing:-.012em;line-height:1.2}
+.card p{font-size:clamp(12.5px,.5vh + 8.5px,14.5px);line-height:1.5;color:var(--ink-2)}
+.idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-4)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,181,71,.28);color:#ffd9a0;background:rgba(255,181,71,.07);white-space:nowrap}
+.chip.dim{border-color:var(--line);color:var(--ink-2);background:rgba(255,255,255,.04)}
+.card-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(8px,1.4vh,14px)}
+.stagger>*{opacity:0;transform:translateY(14px)}
+.stage.is-in .stagger>*{animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*45ms + 180ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* skills */
+.skills-grid{height:100%;display:grid;gap:12px;grid-template-columns:1fr 1fr 1.18fr;grid-template-rows:repeat(3,minmax(0,1fr)) auto;grid-template-areas:"a b t" "c d t" "e f s" "q q s"}
+.skill{display:flex;flex-direction:column;gap:clamp(6px,1vh,10px)}
+.skill .top{display:flex;justify-content:space-between;align-items:center}
+.skill .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.22);color:var(--amber)}
+.skill .ico svg{width:17px;height:17px}
+.tools{grid-area:t;display:flex;flex-direction:column}
+.tool-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:8px}
+.tool{position:relative;border-radius:16px;padding:clamp(10px,1.4vh,14px);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;transition:border-color .3s,background .3s}
+.tool:hover{border-color:rgba(255,181,71,.35);background:rgba(255,181,71,.05)}
+.tool .yrs{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.08em}
+.tool b{font-family:var(--display);font-size:clamp(13px,.5vh + 9px,15.5px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.tool b small{display:block;font-weight:400;font-size:11px;color:var(--ink-3);margin-top:1px}
+.tool span.l{font-size:clamp(11px,.35vh + 8.5px,12.5px);line-height:1.42;color:var(--ink-2)}
+.meter{display:flex;gap:2px;margin-top:auto}
+.meter i{flex:1;height:4px;border-radius:1px;background:rgba(255,255,255,.08);transition:background .2s}
+.meter i.on{background:#6fe39a}.meter i.on.w{background:var(--led)}.meter i.on.r{background:#ff5e4d}
+.tool:hover .meter i{animation:meter .6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*30ms)}
+@keyframes meter{50%{filter:brightness(1.7)}}
+.side{grid-area:s;display:flex;flex-direction:column}
+.side-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side-item{border-radius:16px;padding:clamp(10px,1.3vh,14px);background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
+.side-item b{font-size:clamp(12.5px,.4vh + 9px,14.5px);font-weight:600;line-height:1.25}
+.side-item span{font-size:clamp(11px,.35vh + 8.5px,12.5px);color:var(--ink-2);line-height:1.42}
+.quote-bar{grid-area:q;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:clamp(12px,1.6vh,18px)}
+.quote-bar q{font-family:var(--display);font-size:clamp(16px,1vh + 10px,22px);font-weight:500;letter-spacing:-.015em;quotes:none}
+.quote-bar q em{font-style:normal;color:var(--amber);font-family:var(--mono);font-size:.62em;letter-spacing:.08em;margin-left:6px;vertical-align:middle}
+.edu{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.edu b{color:#fff;font-weight:600}
+
+/* work */
+.work-grid{height:100%;display:grid;gap:12px;grid-template-rows:auto minmax(0,1fr)}
+.credits{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px}
+.credit{display:flex;flex-direction:column;gap:6px}
+.credit .yr{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.08em}
+.credit h3 span{color:var(--ink-3);font-weight:500}
+.credit.feature{background:linear-gradient(135deg,rgba(255,181,71,.13),rgba(255,255,255,.03) 55%);border-color:rgba(255,181,71,.25)}
+.media-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;min-height:0}
+.m-card{padding:0;display:block;text-align:left;width:100%;height:100%;cursor:pointer;isolation:isolate}
+.m-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease),filter .5s}
+.m-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,8,.05) 20%,rgba(5,6,8,.55) 55%,rgba(5,6,8,.94))}
+.m-card:hover img{transform:scale(1.06);filter:saturate(1.15)}
+.m-body{position:absolute;left:0;right:0;bottom:0;padding:clamp(12px,1.6vh,16px);display:flex;flex-direction:column;gap:4px}
+.m-body .role{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.m-body h3{font-size:clamp(14px,.6vh + 9px,17px)}
+.m-body .kind{font-size:12px;color:var(--ink-2)}
+.play{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .4s var(--ease),background .3s}
+.play svg{width:13px;height:13px;margin-left:2px}
+.m-card:hover .play{transform:scale(1.1);background:var(--amber);color:#000;border-color:var(--amber)}
+
+/* story */
+.story-grid{height:100%;display:grid;gap:12px;grid-template-columns:1fr 1.75fr}
+.story-lead{display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(160deg,rgba(255,181,71,.14),rgba(255,255,255,.03) 50%);border-color:rgba(255,181,71,.22)}
+.story-lead blockquote{font-family:var(--display);font-size:clamp(24px,2.4vh + 10px,42px);font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.story-lead blockquote span{display:block;color:var(--ink-3)}
+.story-body{columns:2;column-gap:34px;overflow:hidden}
+.story-body p{break-inside:avoid;margin-bottom:clamp(8px,1.5vh,16px);font-size:clamp(13px,.8vh + 8.4px,17px);line-height:1.6}
+.story-body p:first-child::first-letter{font-family:var(--display);float:left;font-size:3.1em;line-height:.9;margin:4px 8px 0 0;color:var(--amber);font-weight:600}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid var(--line-2);transition:all .3s var(--ease)}
+.btn:hover{background:#fff;color:#000}
+.btn.primary{background:var(--amber);color:#1a1206;border-color:var(--amber)}
+.btn.primary:hover{background:#ffd08a}
+.btn svg{width:14px;height:14px}
+
+/* about */
+.about-grid{height:100%;display:grid;gap:12px;grid-template-columns:1.2fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+.intro{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.intro .big{font-family:var(--display);font-size:clamp(30px,3.6vh + 12px,60px);font-weight:600;letter-spacing:-.035em;line-height:1}
+.intro .role{font-size:clamp(14px,.8vh + 9px,18px);color:var(--amber);font-weight:500;margin-top:8px}
+.intro p{font-size:clamp(13.5px,.7vh + 8.5px,17px);max-width:56ch}
+.facts{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,12px)}
+.fact p{font-size:clamp(13.5px,.8vh + 8px,17px)!important;color:var(--ink)}
+.fact{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.fact .n{font-family:var(--mono);font-size:10.5px;color:var(--amber);padding-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat .v{font-family:var(--display);font-size:clamp(24px,2vh + 10px,36px);font-weight:600;letter-spacing:-.03em}
+.stat .k{font-size:12px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+.contact{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.contact a.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);text-decoration:none;transition:all .3s var(--ease)}
+.contact a.row:hover{border-color:rgba(255,181,71,.4);background:rgba(255,181,71,.07)}
+.contact .row small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.contact .row b{font-size:clamp(14px,.5vh + 10px,17px);font-weight:500}
+
+/* sheet (work detail) */
+.sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+.sheet[hidden]{display:none}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(3,4,6,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sheet-panel{position:relative;width:min(1080px,100%);max-height:100%;overflow:auto;border-radius:28px;background:linear-gradient(180deg,rgba(28,29,34,.92),rgba(14,15,18,.95));border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 120px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);display:grid;grid-template-columns:1.55fr 1fr;transform-origin:top left}
+.sheet-media{position:relative;background:#000;aspect-ratio:16/10;min-height:100%}
+.sheet-media iframe,.sheet-media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.sheet-media .gallery{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.sheet-media .gallery img{position:static}
+.sheet-info{padding:clamp(20px,3vh,32px);display:flex;flex-direction:column;gap:14px}
+.sheet-info h3{font-family:var(--display);font-size:clamp(22px,1.4vh + 14px,32px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.sheet-info .kind{color:var(--ink-3);font-size:13px;margin-top:-6px}
+.sheet-info p{color:var(--ink-2);font-size:15px;line-height:1.6}
+.sheet-close{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.5)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .skills-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;grid-template-areas:"a b" "c d" "e f" "t t" "s s" "q q"}
+  .tool-grid{grid-template-columns:repeat(3,1fr)}
+  .credits{grid-template-columns:1fr 1fr}
+  .media-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:clamp(180px,28vw,260px)}
+  .story-grid,.about-grid{grid-template-columns:1fr;grid-template-rows:none}
+  .stage-inner{overflow-y:auto;grid-template-rows:auto auto auto}
+  .section{height:auto}
+  .skills-grid,.work-grid,.story-grid,.about-grid{height:auto}
+}
+@media (max-width:760px){
+  .stage-head{grid-template-columns:1fr auto;grid-template-areas:"t r" "tabs tabs"}
+  .head-title{grid-area:t}.head-right{grid-area:r}.tabs{grid-area:tabs;justify-self:stretch;justify-content:space-between}
+  .tab{padding:8px 10px;flex:1;text-align:center}
+  .vu{display:none}
+  .skills-grid{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f" "t" "s" "q"}
+  .tool-grid{grid-template-columns:1fr 1fr}
+  .side-grid{grid-template-columns:1fr}
+  .quote-bar{flex-direction:column;align-items:flex-start}
+  .edu{white-space:normal}
+  .credits{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+  .credits>*{scroll-snap-align:start}
+  .media-grid{grid-template-columns:1fr}
+  .media-grid{grid-auto-rows:220px}
+  .story-body{columns:1}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .sheet-panel{grid-template-columns:1fr}
+  .sheet-media{min-height:0}
+  .nav-link{font-size:17px}
+  .header{padding-inline:20px}
+  .contact-icons{gap:9px}
+  .contact-icon{width:36px;height:36px}
+  .hire-quote{bottom:80px;font-size:11px}
+}
+@media (max-height:840px) and (min-width:1101px){
+  .skill .chips,.tool .yrs,.tool .meter{display:none}
+  .skills-grid .card{padding:12px 15px}
+  .skills-grid{gap:10px}
+  .tool,.side-item{padding:9px 11px;gap:3px}
+  .card-label{margin-bottom:8px}
+  .quote-bar{padding-block:10px}
+}
+@media (max-height:700px) and (min-width:1101px){
+  .card p{font-size:12px;line-height:1.42}
+  .tool span.l,.side-item span{font-size:11px;line-height:1.35}
+  .skill .ico{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="name-container">
-            <a href="#" class="name" onclick="showHome()">darrell j. wells</a>
-            <div class="location">los angeles</div>
+
+<!-- ================= HOME ================= -->
+<div class="home" id="home">
+  <div class="sky" aria-hidden="true">
+    <div class="sky-grad"></div>
+    <div class="stars s1"></div>
+    <div class="stars s2"></div>
+    <div class="sky-glow"></div>
+    <div class="celestial">
+      <div class="sun"></div>
+      <svg class="moon" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="moonLit" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fbfbf6"/><stop offset=".7" stop-color="#dfe3ea"/><stop offset="1" stop-color="#b9c0cc"/></radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="50" fill="rgba(200,210,235,.08)"/>
+        <path class="moon-lit" fill="url(#moonLit)" d=""/>
+        <g fill="rgba(120,130,150,.18)"><circle cx="36" cy="34" r="7"/><circle cx="62" cy="58" r="10"/><circle cx="44" cy="70" r="5"/><circle cx="68" cy="30" r="4"/></g>
+      </svg>
+    </div>
+    <div class="horizon"></div>
+    <div class="sea"><div class="reflect sun-r"></div><div class="reflect moon-r"></div></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="header">
+    <div>
+      <a href="#" class="name" data-open="about">darrell j. wells</a>
+      <div class="title-line">audio engineer &amp; production specialist</div>
+      <div class="location"><span class="dot"></span>los angeles</div>
+    </div>
+    <button class="info-button" data-open="about" aria-label="About Darrell J. Wells">?</button>
+  </header>
+
+  <nav class="main-nav" aria-label="Main">
+    <button class="nav-link" data-open="skills">my skills</button>
+    <button class="nav-link" data-open="work">my work</button>
+    <button class="nav-link" data-open="story">my story</button>
+  </nav>
+
+  <div class="hire-quote">"if you're reading this... you should hire me."</div>
+
+  <div class="contact-icons">
+    <a href="https://instagram.com/darrelljavan" target="_blank" rel="noopener" class="contact-icon" data-tooltip="instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a>
+    <a href="mailto:darrell@darrelljwells.com" class="contact-icon" data-tooltip="email" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+    <a href="tel:3863694968" class="contact-icon" data-tooltip="call me" aria-label="Call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    <a href="https://music.darrelljwells.com" target="_blank" rel="noopener" class="contact-icon" data-tooltip="music" aria-label="Music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+    <a href="https://apps.darrelljwells.com" target="_blank" rel="noopener" class="contact-icon" data-tooltip="apps" aria-label="Apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></a>
+    <a href="https://youtube.com/@darrelljavan" target="_blank" rel="noopener" class="contact-icon" data-tooltip="youtube" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+    <a href="timeline.html" class="contact-icon" data-tooltip="timeline" aria-label="Timeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></a>
+  </div>
+</div>
+
+<!-- ================= STAGE (inside pages) ================= -->
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stageTitle" hidden>
+  <div class="stage-bg"></div>
+  <div class="stage-inner">
+    <div class="stage-head">
+      <div class="head-title"><div class="eyebrow" id="stageEyebrow">CH 01 / Skills</div><h2 id="stageTitle" tabindex="-1" style="outline:none">What I bring to the room.</h2></div>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" data-tab="skills">skills</button>
+        <button class="tab" role="tab" data-tab="work">work</button>
+        <button class="tab" role="tab" data-tab="story">story</button>
+        <button class="tab" role="tab" data-tab="about">about</button>
+      </div>
+      <div class="head-right">
+        <div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="close" id="closeStage" aria-label="Close and return home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <svg class="wave" id="wave" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <!-- SKILLS -->
+    <section class="section" data-section="skills" aria-label="Skills" hidden>
+      <div class="skills-grid stagger">
+        <article class="card lift skill" style="grid-area:a;--i:0">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="idx">01</span></div>
+          <h3>Live Sound Engineering</h3>
+          <p>Mixing, PA systems, monitor mixes, and signal flow, plus troubleshooting on the fly so the show never skips a beat.</p>
+          <div class="chips" style="margin-top:auto"><span class="chip dim">Mixing</span><span class="chip dim">Monitors</span><span class="chip dim">Signal Flow</span></div>
+        </article>
+        <article class="card lift skill" style="grid-area:b;--i:1">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><span class="idx">02</span></div>
+          <h3>Audio Direction</h3>
+          <p>Film, podcasts, documentaries, and albums. Trained at Full Sail University in Audio Production and sharpened in real rooms.</p>
+          <div class="chips" style="margin-top:auto"><span class="chip dim">Film</span><span class="chip dim">Podcast</span><span class="chip dim">Albums</span></div>
+        </article>
+        <article class="card lift skill" style="grid-area:c;--i:2">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span class="idx">03</span></div>
+          <h3>On-Set Production</h3>
+          <p>Camera operating, directing, and production assistance for touring artists and film sets. Wherever the shot needs a steady pair of hands.</p>
+          <div class="chips" style="margin-top:auto"><span class="chip dim">Camera</span><span class="chip dim">Directing</span><span class="chip dim">Touring</span></div>
+        </article>
+        <article class="card lift skill" style="grid-area:d;--i:3">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span><span class="idx">04</span></div>
+          <h3>Show &amp; Event Production</h3>
+          <p>Three years freelancing shows across the country, from load-in to strike. First in the room, last one out.</p>
+          <div class="chips" style="margin-top:auto"><span class="chip dim">Freelance</span><span class="chip dim">Load-In</span><span class="chip dim">Strike</span></div>
+        </article>
+        <article class="card lift skill" style="grid-area:e;--i:4">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span class="idx">05</span></div>
+          <h3>Video Editing &amp; Post</h3>
+          <p>Raw footage in, a finished and releasable story out. Cut, shaped, and mixed to feel inevitable.</p>
+          <div class="chips" style="margin-top:auto"><span class="chip dim">Editing</span><span class="chip dim">Post</span><span class="chip dim">Story</span></div>
+        </article>
+        <article class="card lift skill" style="grid-area:f;--i:5">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 2 22h20z"/><path d="M12 9v6"/></svg></span><span class="idx">06</span></div>
+          <h3>Festival Stagehand &amp; PA</h3>
+          <p>Stagehand and production assistant at music festivals across the country, including Electric Forest, Okeechobee, and Imagine.</p>
+          <div class="chips" style="margin-top:auto"><span class="chip dim">Festivals</span><span class="chip dim">Stagehand</span><span class="chip dim">PA</span></div>
+        </article>
+
+        <article class="card tools" style="--i:6">
+          <div class="card-label"><h3>The Rig</h3><span class="chip">5+ yrs each</span></div>
+          <div class="tool-grid" id="toolGrid">
+            <div class="tool"><span class="yrs">5+ YRS</span><b>Avid<small>S6L · Pro Tools</small></b><span class="l">S6L on festival stages. Pro Tools for dialogue edits and final film mixes.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">5+ YRS</span><b>Allen &amp; Heath<small>dLive</small></b><span class="l">Routing and mixing multi-stage festivals.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">5+ YRS</span><b>Yamaha<small>QL Series</small></b><span class="l">Live mixing for festival stages and high-volume venues.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">5+ YRS</span><b>QLab<small>Show playback</small></b><span class="l">Cue-based playback for festival and venue shows.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">5+ YRS</span><b>Ableton Live<small>Playback &amp; production</small></b><span class="l">Playback rigs and music production.</span><div class="meter"></div></div>
+            <div class="tool"><span class="yrs">SYSTEMS</span><b>Signal &amp; RF<small>Networked audio</small></b><span class="l">Dante networking, multi-channel RF, and wireless coordination.</span><div class="meter"></div></div>
+          </div>
+        </article>
+
+        <article class="card side" style="--i:7">
+          <div class="card-label"><h3>Side Skills</h3><span class="chip dim">bonus tracks</span></div>
+          <div class="side-grid">
+            <div class="side-item"><b>Photography</b><span>Headshots, candids, and on-set stills. Same eye, different lens.</span></div>
+            <div class="side-item"><b>Websites, Automations &amp; Apps</b><span>Frontend and backend. Every part of the machine.</span></div>
+            <div class="side-item"><b>Marketing &amp; Brand</b><span>Marketing strategy, brand consulting, and product management.</span></div>
+            <div class="side-item"><b>Merch &amp; Apparel</b><span>Designed and printed, from concept to the finished piece.</span></div>
+          </div>
+        </article>
+
+        <div class="card quote-bar" style="--i:8">
+          <q>Passionate about sound. Equally devoted to silence.<em>LOL</em></q>
+          <div class="edu"><span class="chip dim">EDU</span><span><b>Full Sail University</b> · Audio Production &amp; IT · 2016</span></div>
         </div>
-        <a href="#" class="info-button" onclick="showAbout()">?</a>
-    </div>
+      </div>
+    </section>
 
-    <!-- Contact Icons -->
-    <div class="contact-icons">
-        <a href="https://instagram.com/darrelljavan" 
-           target="_blank" 
-           class="contact-icon instagram" 
-           data-tooltip="instagram">
-            👁️
-        </a>
-        <a href="mailto:darrelljavan@gmail.com" 
-           class="contact-icon email" 
-           data-tooltip="email">
-            💌
-        </a>
-        <a href="tel:7868641873"
-           class="contact-icon phone"
-           data-tooltip="call me">
-            ☎️
-        </a>
-        <a href="https://music.darrelljwells.com"
-           target="_blank"
-           class="contact-icon music"
-           data-tooltip="music">
-            🎵
-        </a>
-        <a href="https://apps.darrelljwells.com"
-           target="_blank"
-           class="contact-icon apps"
-           data-tooltip="apps">
-            🧩
-        </a>
-        <a href="https://youtube.com/@darrelljavan"
-           target="_blank"
-           class="contact-icon youtube"
-           data-tooltip="youtube">
-            ▶️
-        </a>
-        <a href="timeline.html"
-           class="contact-icon timeline"
-           data-tooltip="timeline">
-            📜
-        </a>
-    </div>
-
-    <!-- Main Navigation -->
-    <div class="main-content" id="mainContent">
-        <div class="nav-container">
-            <nav class="main-nav">
-                <a class="nav-link" onclick="showSection('skills')">my skills</a>
-                <a class="nav-link" onclick="showSection('work')">my work</a>
-                <a class="nav-link" href="story.html">my story</a>
-            </nav>
+    <!-- WORK -->
+    <section class="section" data-section="work" aria-label="Work" hidden>
+      <div class="work-grid">
+        <div class="credits stagger">
+          <article class="card lift credit feature" style="--i:0">
+            <span class="yr">2016-2018 · FESTIVAL PRODUCTION ENGINEER</span>
+            <h3>Electric Forest <span>·</span> Okeechobee <span>·</span> Imagine</h3>
+            <p>Routed and mixed multi-stage festivals on Avid S6L, dLive, and Yamaha QL, running Dante, QLab, and multi-channel RF.</p>
+            <div class="chips"><span class="chip">Festivals</span><span class="chip">Dante</span><span class="chip">RF</span><span class="chip">QLab</span></div>
+          </article>
+          <article class="card lift credit" style="--i:1">
+            <span class="yr">2016-2018 · VENUE PRODUCTION</span>
+            <h3>Orlando &amp; Denver Venues</h3>
+            <p>Live mixing and systems for high-volume rooms: Dante, cue-based playback, wireless.</p>
+          </article>
+          <article class="card lift credit" style="--i:2">
+            <span class="yr">2015-2017 · AUDIO TECHNICIAN</span>
+            <h3>R&amp;D Events, Orlando</h3>
+            <p>Live sound reinforcement, system setup, and venue operations.</p>
+          </article>
+          <article class="card lift credit" style="--i:3">
+            <span class="yr">2024-NOW · FOUNDER &amp; TD</span>
+            <h3>Expression Sessions &amp; Real Life</h3>
+            <p>A live showcase and a studio podcast in Denver, with technical direction end to end.</p>
+          </article>
         </div>
-    </div>
+        <div class="media-grid stagger" id="mediaGrid"></div>
+      </div>
+    </section>
 
-    <div class="hire-quote">"if you're reading this... you should hire me."</div>
+    <!-- STORY -->
+    <section class="section" data-section="story" aria-label="Story" hidden>
+      <div class="story-grid stagger">
+        <article class="card story-lead" style="--i:0">
+          <span class="eyebrow">The through-line</span>
+          <blockquote>Show up early. Know the gear. Protect the room.<span>Make it look effortless.</span></blockquote>
+          <div class="btn-row">
+            <a class="btn primary" href="timeline.html">Full timeline
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="story.html">The long version</a>
+          </div>
+        </article>
+        <article class="card story-body" style="--i:1">
+          <p>It started with two jobs, a room by the beach, and a stubborn belief that the work would eventually catch up to the vision.</p>
+          <p>I graduated from Full Sail University with a degree in Audio Production, then left one classroom for the real one: the road.</p>
+          <p>For three years, freelance audio engineering took me across the country. Different stages, different rooms, same rule. The mix has to be right before anyone notices you were there.</p>
+          <p>Somewhere along the way, sound turned into picture. Camera in hand, headphones on, learning to direct the eye the same way I'd been trained to direct the ear.</p>
+          <p>Production assistant on set for DaBaby. Camera operator on the HoneyBee shoot. Audio director on the independent film Beneath The Roots Of Plenty. Creative director, editor, and visual storyteller, often all four in the same day.</p>
+          <p>I also picked up frontend, backend, marketing, and brand strategy. Not to leave production, but because I like knowing how every part of the machine works.</p>
+          <p>The through-line never moved. Show up early. Know the gear. Protect the room. Make it look effortless, because the work behind it wasn't.</p>
+          <p>Now based in Los Angeles: building, shooting, mixing, and looking for the next room worth being in. If you're reading this far, you already know how this part goes.</p>
+        </article>
+      </div>
+    </section>
 
-    <!-- About Section -->
-    <div class="about-section" id="aboutSection">
-        <div class="close-button" onclick="closeSection()">×</div>
-        <div class="about-content">
-            <div class="about-text">multi-talented creative with expertise in AV, directing, design, web/app development, and marketing.</div>
-            
-            <div class="about-text">experienced audio director on films, camera operator, and production assistant for major artists like dababy.</div>
-            
-            <div class="about-text">based in California + Florida, driven by innovating the future of media and storytelling.</div>
-            
-            <div class="about-text">passionate about singing, producing, and performing music across all genres with a signature unique approach.</div>
+    <!-- ABOUT -->
+    <section class="section" data-section="about" aria-label="About" hidden>
+      <div class="about-grid stagger">
+        <article class="card intro" style="--i:0">
+          <div>
+            <span class="eyebrow">California + Florida</span>
+            <div class="big" style="margin-top:12px">Darrell J. Wells</div>
+            <div class="role">Audio Engineer &amp; Production Specialist</div>
+          </div>
+          <div class="chips"><span class="chip">Live Sound</span><span class="chip">Festival Systems</span><span class="chip">Film Audio</span><span class="chip">On-Set</span><span class="chip">Post</span></div>
+          <p>A decade across live production, studio engineering, and post. Routing and mixing complex systems at scale: main-stage festivals, high-volume venues, and broadcast-ready studio work. Clean execution, clear communication, calm under pressure.</p>
+        </article>
+        <article class="card facts" style="--i:1">
+          <div class="card-label"><h3>Liner Notes</h3><span class="chip dim">about</span></div>
+          <div class="fact"><span class="n">01</span><p>Multi-talented creative with expertise in AV, directing, design, web and app development, and marketing.</p></div>
+          <div class="fact"><span class="n">02</span><p>Audio director on films, camera operator, and production assistant for major artists like DaBaby.</p></div>
+          <div class="fact"><span class="n">03</span><p>Based in California and Florida, driven by innovating the future of media and storytelling.</p></div>
+          <div class="fact"><span class="n">04</span><p>Sings, produces, and performs music across all genres with a signature, one-of-one approach.</p></div>
+        </article>
+        <div class="stats" style="--i:2">
+          <div class="card stat"><div class="v">10+</div><div class="k">years in audio, 2014 to now</div></div>
+          <div class="card stat"><div class="v">3</div><div class="k">major festivals: Electric Forest, Okeechobee, Imagine</div></div>
+          <div class="card stat"><div class="v">'16</div><div class="k">Full Sail University, Audio Production &amp; IT</div></div>
         </div>
+        <article class="card contact" style="--i:3">
+          <a class="row" href="tel:3863694968"><span><small>Call</small><b>386-369-4968</b></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="row" href="mailto:darrell@darrelljwells.com"><span><small>Email</small><b>darrell@darrelljwells.com</b></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= WORK DETAIL SHEET ================= -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet-panel" id="sheetPanel">
+    <button class="close sheet-close" data-close-sheet aria-label="Close project">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-media" id="sheetMedia"></div>
+    <div class="sheet-info">
+      <span class="eyebrow" id="sheetRole"></span>
+      <h3 id="sheetTitle"></h3>
+      <div class="kind" id="sheetKind"></div>
+      <p id="sheetDesc"></p>
+      <div class="chips" id="sheetTags"></div>
+      <div class="btn-row" id="sheetLinks" style="margin-top:auto"></div>
     </div>
+  </div>
+</div>
 
-    <!-- Skills Section -->
-    <div class="section" id="skillsSection">
-        <div class="close-button" onclick="closeSection()">×</div>
-        <div class="section-content">
-            <h2 class="section-title">my skills</h2>
+<div class="tear" id="tear" aria-hidden="true"></div>
 
-            <div class="skill-group-title">main skills — production</div>
-            <div class="skills-grid">
-                <div class="skill-item main-skill">
-                    live sound engineering — mixing, PA systems, monitor mixes, signal flow, troubleshooting on the fly
-                </div>
-                <div class="skill-item main-skill">
-                    audio direction for film, podcasts, documentaries & albums (Full Sail University, Audio Production)
-                </div>
-                <div class="skill-item main-skill">
-                    on-set production — camera operating, directing, production assistance for touring artists & film sets
-                </div>
-                <div class="skill-item main-skill">
-                    show & event production — 3 years freelance across the country, from load-in to strike
-                </div>
-                <div class="skill-item main-skill">
-                    video editing & post — turning raw footage into a finished, releasable story
-                </div>
-                <div class="skill-item main-skill">
-                    stagehand / production assistant at multiple music festivals across the country
-                </div>
-            </div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const home = $('#home'), stage = $('#stage'), tear = $('#tear');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
 
-            <div class="skill-group-title">side skills</div>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    professional photography (headshots, candids, on-set stills)
-                </div>
-                <div class="skill-item">
-                    build websites, automations & apps (frontend + backend)
-                </div>
-                <div class="skill-item">
-                    marketing strategy, brand consulting, and product management
-                </div>
-                <div class="skill-item">
-                    design + print merchandise/apparel
-                </div>
-            </div>
+/* =========================================================
+   SKY: sun, moon and stars from the visitor's local clock
+   ========================================================= */
+const RAD = Math.PI / 180;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const css = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-            <div class="skills-quote">"i am passionate for sound... also silence, lol"</div>
-        </div>
-    </div>
+// sky palette keyed by sun altitude (degrees): [top, mid, horizon]
+const PAL = [
+  [-18, '#020309', '#05070f', '#080c1a'],
+  [-10, '#050919', '#0c1330', '#1a1d44'],
+  [-5,  '#0a1333', '#23285a', '#5a3f70'],
+  [-1,  '#13224f', '#474a7c', '#d0775d'],
+  [3,   '#1b4585', '#6f78a4', '#f3a567'],
+  [9,   '#1b5296', '#5687bf', '#efc79a'],
+  [22,  '#174f93', '#3f7cc0', '#9fc3e3'],
+  [60,  '#123f7c', '#2f6fb3', '#8bb7de']
+].map(([a, ...c]) => [a, c.map(hex)]);
 
-    <!-- Work Section -->
-    <div class="section" id="workSection">
-        <div class="close-button" onclick="closeSection()">×</div>
-        <div class="section-content">
-            <h2 class="section-title">my work</h2>
-            <div class="work-grid">
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">audio director — "beneath the roots of plenty" (short film)</h3>
-                        <div class="work-preview photo-preview">
-                            <a href="https://www.instagram.com/p/DMoliBgM5Hz/" target="_blank" class="photo-preview-link">
-                                <img src="assets/work/btrp-1.jpg" alt="behind the scenes, beneath the roots of plenty short film audio direction">
-                                <span class="play-badge">▶</span>
-                            </a>
-                        </div>
-                        <a href="https://www.instagram.com/p/DMoliBgM5Hz/"
-                           target="_blank"
-                           class="work-link">view on instagram</a>
-                        &nbsp;·&nbsp;
-                        <a href="https://drive.google.com/file/d/1lXqcQRoA3HNqb13nx5QykUHMO38lmDWV/view?usp=sharing"
-                           target="_blank"
-                           class="work-link">full cut</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">production assistant — dababy, "her" shoot</h3>
-                        <div class="work-preview ig">
-                            <div class="photo-grid">
-                                <img src="assets/work/dababy-shoot-1.png" alt="behind the scenes, dababy her shoot, greenscreen setup">
-                                <img src="assets/work/dababy-shoot-2.png" alt="behind the scenes, dababy her shoot, studio lighting">
-                                <img src="assets/work/dababy-shoot-3.png" alt="on set, dababy her shoot">
-                            </div>
-                        </div>
-                        <a href="https://www.instagram.com/reel/DNYf4iIJt9H/"
-                           target="_blank"
-                           class="work-link">watch the reel on instagram</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">camera operator — "hunnyBee" shoot</h3>
-                        <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/SF3bFCaC2IM"
-                                    title="YouTube video player"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowfullscreen></iframe>
-                        </div>
-                        <a href="https://youtu.be/SF3bFCaC2IM"
-                           target="_blank"
-                           class="work-link">watch on youtube</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">road to coachella — show episode</h3>
-                        <div class="work-roles">audio mixing/engineering, producer, creative direction, editing</div>
-                        <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/nEkYze4j2oI"
-                                    title="YouTube video player"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowfullscreen></iframe>
-                        </div>
-                        <a href="https://youtu.be/nEkYze4j2oI"
-                           target="_blank"
-                           class="work-link">watch on youtube</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">real life w/ dj wells — podcast episode</h3>
-                        <div class="work-roles">audio mixing/engineering, producer, creative direction, editing, production lead</div>
-                        <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/FwA0-UIW0Ic?start=98"
-                                    title="YouTube video player"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowfullscreen></iframe>
-                        </div>
-                        <a href="https://youtu.be/FwA0-UIW0Ic?si=THaQ1BWVIFBL-3wZ&t=98"
-                           target="_blank"
-                           class="work-link">watch on youtube</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">celsius — spec ad</h3>
-                        <div class="work-roles">sound designer, model</div>
-                        <div class="work-preview photo-preview">
-                            <a href="https://www.instagram.com/reel/C8Ca7xlxPAM/" target="_blank" class="photo-preview-link">
-                                <img src="assets/work/celsius-1.jpg" alt="celsius spec ad, sound design and modeling">
-                            </a>
-                        </div>
-                        <a href="https://www.instagram.com/reel/C8Ca7xlxPAM/"
-                           target="_blank"
-                           class="work-link">view on instagram</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">creative director + camera op + audio director + video editor + visual story teller</h3>
-                        <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/ywqzYaVteLY"
-                                    title="YouTube video player"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowfullscreen></iframe>
-                        </div>
-                        <a href="https://youtu.be/ywqzYaVteLY"
-                           target="_blank"
-                           class="work-link">watch on youtube</a>
-                    </div>
-                </div>
-                <div class="work-item">
-                    <div class="work-content">
-                        <h3 class="work-title">creative director + camera op + audio director + video editor + visual story teller</h3>
-                        <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/aUKMZ-bFHvQ"
-                                    title="YouTube video player"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowfullscreen></iframe>
-                        </div>
-                        <a href="https://youtu.be/aUKMZ-bFHvQ"
-                           target="_blank"
-                           class="work-link">watch on youtube</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+function palette(alt, evening) {
+  let i = 0;
+  while (i < PAL.length - 2 && alt > PAL[i + 1][0]) i++;
+  const [a0, c0] = PAL[i], [a1, c1] = PAL[i + 1];
+  const t = clamp((alt - a0) / (a1 - a0), 0, 1);
+  let c = c0.map((col, k) => mix(col, c1[k], t));
+  if (evening) { // sunsets run pinker than sunrises
+    const w = clamp(1 - Math.abs(alt - 1) / 9, 0, 1);
+    c = [c[0], mix(c[1], hex('#7d4a92'), w * .25), mix(c[2], hex('#ff5f58'), w * .3)];
+  }
+  return c;
+}
 
-    <script>
-        function showAbout() {
-            document.getElementById('mainContent').style.display = 'none';
-            document.getElementById('aboutSection').classList.add('active');
-        }
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+const south = /^(Australia|Antarctica)|Auckland|Sao_Paulo|Buenos_Aires|Santiago|Johannesburg|Montevideo|Lima|Fiji/.test(tz);
+const LAT = (south ? -34 : 34) * RAD;
 
-        function showSection(section) {
-            document.getElementById('mainContent').style.display = 'none';
-            
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(sec => {
-                sec.classList.remove('active');
-            });
-            
-            // Show selected section
-            if (section === 'skills') {
-                document.getElementById('skillsSection').classList.add('active');
-            } else if (section === 'work') {
-                document.getElementById('workSection').classList.add('active');
-            }
-        }
+function altitude(decl, ha) {
+  return Math.asin(Math.sin(LAT) * Math.sin(decl) + Math.cos(LAT) * Math.cos(decl) * Math.cos(ha)) / RAD;
+}
+function dayLength(decl) {
+  const c = clamp(-Math.tan(LAT) * Math.tan(decl), -1, 1);
+  return 2 * Math.acos(c) / RAD / 15;
+}
+const wrap = (h) => ((h % 24) + 36) % 24 - 12; // to [-12, 12)
 
-        function closeSection() {
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(sec => {
-                sec.classList.remove('active');
-            });
-            document.getElementById('aboutSection').classList.remove('active');
-            
-            // Show main content
-            document.getElementById('mainContent').style.display = 'flex';
-        }
+function moonPath(p) { // p: 0 new, .5 full
+  const c = Math.cos(2 * Math.PI * p), rx = (50 * Math.abs(c)).toFixed(2);
+  const waxing = p < .5;
+  const outer = waxing ? 'M50 0 A50 50 0 0 1 50 100' : 'M50 0 A50 50 0 0 0 50 100';
+  const sweep = waxing ? (c > 0 ? 0 : 1) : (c > 0 ? 1 : 0);
+  return `${outer} A${rx} 50 0 0 ${sweep} 50 0Z`;
+}
 
-        function showHome() {
-            closeSection();
-        }
+// stars: two box-shadow layers in viewport units, generated once
+(function stars() {
+  const gen = (n, a0) => Array.from({ length: n }, () => {
+    const y = Math.pow(Math.random(), 1.4) * 72;
+    return `${(Math.random() * 100).toFixed(2)}vw ${y.toFixed(2)}vh 0 0 rgba(255,255,255,${(a0 + Math.random() * .5 * (1 - y / 90)).toFixed(2)})`;
+  }).join(',');
+  $('.stars.s1').style.boxShadow = gen(170, .25);
+  $('.stars.s2').style.boxShadow = gen(40, .45);
+})();
 
-        // Add some interactive cursor effects
-        document.addEventListener('mousemove', function(e) {
-            // Optional: Add subtle cursor trail or effects here
-        });
-    </script>
+const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+const SYNODIC = 29.530588853;
+let lapseStart = performance.now();
+
+function clock() {
+  const d = new Date();
+  if (params.has('t')) { const t = parseFloat(params.get('t')); d.setHours(Math.floor(t), Math.round((t % 1) * 60), 0, 0); }
+  if (params.has('lapse')) d.setTime(d.getTime() + (performance.now() - lapseStart) * 1440); // one day per minute
+  return d;
+}
+
+function paintSky() {
+  const d = clock();
+  const h = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+  const y = d.getFullYear();
+  const N = Math.floor((d - new Date(y, 0, 0)) / 864e5);
+  const std = Math.max(new Date(y, 0, 1).getTimezoneOffset(), new Date(y, 6, 1).getTimezoneOffset());
+  const noon = 12 + (d.getTimezoneOffset() < std ? 1 : 0);
+
+  // sun
+  const decl = 23.44 * Math.sin(2 * Math.PI * (284 + N) / 365) * RAD;
+  const L = dayLength(decl);
+  const dh = wrap(h - noon);
+  const alt = altitude(decl, dh * 15 * RAD);
+  const sx = .5 + dh / (L + 1.6);
+  const sy = 1 - (alt / 72) * .86;
+
+  // moon
+  const age = (((d - NEW_MOON) / 864e5) % SYNODIC + SYNODIC) % SYNODIC;
+  const p = age / SYNODIC;
+  const mdecl = decl * Math.cos(2 * Math.PI * p);
+  const mdh = wrap(h - (noon + p * 24.8));
+  const malt = altitude(mdecl, mdh * 15 * RAD);
+  const mL = dayLength(mdecl);
+  const mx = .5 + mdh / (mL + 1.6);
+  const my = 1 - (malt / 72) * .86;
+
+  const [top, mid, hor] = palette(alt, dh > 0);
+  const low = clamp(1 - Math.abs(alt) / 14, 0, 1);        // golden hour strength
+  const warm = mix(hex('#fff2d6'), hex('#ff9a55'), clamp(1 - alt / 25, 0, 1));
+  const starsA = clamp((-alt - 2) / 10, 0, 1);
+  const moonUp = clamp((malt + 1.5) / 4, 0, 1);
+  const moonA = moonUp * (alt > 0 ? .55 : 1);
+
+  const v = {
+    '--c-top': css(top), '--c-mid': css(mid), '--c-hor': css(hor),
+    '--c-sea': css(mix(hor, [3, 4, 8], .78)),
+    '--sx': sx.toFixed(4), '--sy': sy.toFixed(4),
+    '--gy': (clamp(sy, 0, 1.05) * parseFloat(getComputedStyle(root).getPropertyValue('--hz'))).toFixed(4),
+    '--sunc': css(warm),
+    '--sunglow': rgba(mix(hor, warm, .5), (.25 + low * .55) * clamp((alt + 8) / 8, 0, 1)),
+    '--sunhalo': rgba(warm, .25 + low * .25), '--sunhalo2': rgba(warm, .1 + low * .15),
+    '--hzline': rgba(mix(hor, [255, 255, 255], .3), .15 + low * .5),
+    '--sunRefA': (clamp(alt / 3 + .4, 0, 1) * (.35 + low * .5)).toFixed(3),
+    '--mx': mx.toFixed(4), '--my': my.toFixed(4), '--moonA': moonA.toFixed(3),
+    '--moonRefA': (moonUp * starsA * .45).toFixed(3),
+    '--starsA': (starsA * (1 - moonUp * clamp(1 - Math.abs(p - .5) * 4, 0, 1) * .35)).toFixed(3),
+    '--glow': css(alt > -6 ? hor : mix(mid, hor, .6))
+  };
+  for (const k in v) root.style.setProperty(k, v[k]);
+  $('.moon-lit').setAttribute('d', moonPath(south ? 1 - p : p));
+  paintSky.debug = { h: h.toFixed(2), alt: alt.toFixed(1), malt: malt.toFixed(1), phase: p.toFixed(3), L: L.toFixed(2) };
+}
+paintSky();
+if (params.has('lapse')) (function loop() { paintSky(); requestAnimationFrame(loop); })();
+else setInterval(paintSky, 30000);
+document.addEventListener('visibilitychange', () => !document.hidden && paintSky());
+
+/* =========================================================
+   WORK DATA
+   ========================================================= */
+const WORK = [
+  { id: 'btrp', title: 'Beneath The Roots Of Plenty', kind: 'Narrative short film · dir. Chris Allred', role: 'Audio Director', thumb: 'assets/work/btrp-1.jpg',
+    desc: 'Darrell J. Wells directed the film audio from set to screen: dialogue acquisition during production, the post-production edit, and the final mix in Pro Tools.',
+    tags: ['Film Audio', 'Dialogue', 'Pro Tools', 'Final Mix'], media: { img: ['assets/work/btrp-1.jpg'] },
+    links: [['Watch the full cut', 'https://drive.google.com/file/d/1lXqcQRoA3HNqb13nx5QykUHMO38lmDWV/view?usp=sharing'], ['Instagram', 'https://www.instagram.com/p/DMoliBgM5Hz/']] },
+  { id: 'dababy', title: 'DaBaby, "Her" Shoot', kind: 'Artist shoot', role: 'Production Assistant', thumb: 'assets/work/dababy-shoot-2.jpg',
+    desc: 'On set as production assistant for DaBaby\'s "Her" shoot, from the green screen stage to the studio lighting setup.',
+    tags: ['On-Set', 'Touring Artist', 'Production'], media: { img: ['assets/work/dababy-shoot-1.jpg', 'assets/work/dababy-shoot-2.jpg', 'assets/work/dababy-shoot-3.jpg'] },
+    links: [['Watch the reel', 'https://www.instagram.com/reel/DNYf4iIJt9H/']] },
+  { id: 'honeybee', title: 'HoneyBee', kind: 'Zizania\'s Vintage Swingset', role: 'Camera Operator', yt: 'SF3bFCaC2IM',
+    desc: 'Camera operator on the HoneyBee shoot for Zizania\'s Vintage Swingset, directing the eye the same way years of audio trained the ear.',
+    tags: ['Camera', 'On-Set', 'Music'], links: [['Watch on YouTube', 'https://youtu.be/SF3bFCaC2IM']] },
+  { id: 'coachella', title: 'Road To Coachella, Ep. 2', kind: 'Show episode', role: 'Mixing · Producer', yt: 'nEkYze4j2oI',
+    desc: 'A Road To Coachella show episode built end to end: audio mixing and engineering, producing, creative direction, and the edit.',
+    tags: ['Mixing', 'Producer', 'Creative Direction', 'Editing'], links: [['Watch on YouTube', 'https://youtu.be/nEkYze4j2oI']] },
+  { id: 'reallife', title: 'Real Life: The Secret Life Of Dan', kind: 'Studio podcast', role: 'Production Lead', yt: 'FwA0-UIW0Ic', start: 98,
+    desc: 'An episode of Real Life, the studio podcast Darrell J. Wells built and produces. Production lead across audio mixing and engineering, producing, creative direction, and editing.',
+    tags: ['Podcast', 'Mixing', 'Production Lead', 'Editing'], links: [['Watch on YouTube', 'https://youtu.be/FwA0-UIW0Ic?t=98']] },
+  { id: 'celsius', title: 'Celsius Spec Ad', kind: 'Spec commercial', role: 'Sound Designer · Model', thumb: 'assets/work/celsius-1.jpg',
+    desc: 'A spec ad for Celsius, with Darrell J. Wells designing the sound and stepping in front of the lens as the model.',
+    tags: ['Sound Design', 'Commercial', 'On Camera'], media: { img: ['assets/work/celsius-1.jpg'] },
+    links: [['Watch the reel', 'https://www.instagram.com/reel/C8Ca7xlxPAM/']] },
+  { id: 'expression', title: 'Expression Sessions Pt. 1: Prove Them Wrong', kind: 'Live showcase', role: 'Founder · Creative Director', yt: 'aUKMZ-bFHvQ',
+    desc: 'From Expression Sessions, the live showcase Darrell J. Wells founded. Creative director, camera operator, audio director, video editor, and visual storyteller, all on one project.',
+    tags: ['Live Showcase', 'Audio Direction', 'Camera', 'Editing'], links: [['Watch on YouTube', 'https://youtu.be/aUKMZ-bFHvQ']] },
+  { id: 'volleyball', title: 'Mental Health + Volleyball', kind: 'Visual story', role: 'Creative Director', yt: 'ywqzYaVteLY',
+    desc: 'A visual story carried start to finish: creative direction, camera, audio direction, the edit, and the storytelling that ties it together.',
+    tags: ['Creative Direction', 'Camera', 'Audio', 'Editing'], links: [['Watch on YouTube', 'https://youtu.be/ywqzYaVteLY']] }
+];
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>';
+const EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin:0"><path d="M12 5v14M5 12h14"/></svg>';
+$('#mediaGrid').innerHTML = WORK.map((w, i) => `
+  <button class="card lift m-card" data-work="${w.id}" style="--i:${i}" aria-label="${w.title}, ${w.role}">
+    <img src="${w.thumb || `assets/work/yt-${w.yt}.jpg`}" alt="" loading="lazy" decoding="async">
+    <span class="play">${w.yt ? PLAY : EXPAND}</span>
+    <span class="m-body"><span class="role">${w.role}</span><h3>${w.title}</h3><span class="kind">${w.kind}</span></span>
+  </button>`).join('');
+
+// meters on tool tiles
+$$('.tool .meter').forEach(m => {
+  m.innerHTML = Array.from({ length: 12 }, (_, k) => `<i style="--k:${k}" class="${k < 10 ? 'on' : ''} ${k >= 7 ? 'w' : ''} ${k >= 9 ? 'r' : ''}"></i>`).join('');
+});
+
+// waveform divider
+(function wave() {
+  let d = '';
+  for (let x = 0; x <= 1200; x += 6) {
+    const env = Math.sin(x / 1200 * Math.PI);
+    const a = (Math.sin(x * .05) * .5 + Math.sin(x * .013) * .5) * env * 7 + (Math.random() - .5) * 2 * env;
+    d += `M${x} ${9 - Math.abs(a) - .5}V${9 + Math.abs(a) + .5}`;
+  }
+  $('#wave').innerHTML = `<defs><linearGradient id="wg"><stop offset="0" stop-color="#ffb547" stop-opacity="0"/><stop offset=".3" stop-color="#ffb547" stop-opacity=".7"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${d}" stroke="url(#wg)" stroke-width="2" stroke-linecap="round"/>`;
+})();
+
+// pointer glare on cards
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card');
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--px', `${e.clientX - r.left}px`);
+  c.style.setProperty('--py', `${e.clientY - r.top}px`);
+}, { passive: true });
+
+/* =========================================================
+   STAGE + RIP TRANSITION
+   ========================================================= */
+const META = {
+  skills: ['CH 01 / Skills', 'What I bring to the room.'],
+  work: ['CH 02 / Work', 'Stages, sets & sessions.'],
+  story: ['CH 03 / Story', 'The long way to the mix.'],
+  about: ['Info / About', 'Nice to meet you.']
+};
+const S = { open: null, busy: false, pushed: false, pts: null, trigger: null, cooldown: 0 };
+
+function setSection(name) {
+  $$('.section', stage).forEach(s => s.hidden = s.dataset.section !== name);
+  $$('.tab', stage).forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+  $('#stageEyebrow').textContent = META[name][0];
+  $('#stageTitle').textContent = META[name][1];
+  const sec = $(`.section[data-section="${name}"]`, stage);
+  sec.querySelectorAll('.stagger').forEach(g => { g.style.animation = 'none'; g.offsetHeight; g.style.animation = ''; });
+  $('.stage-inner').scrollTop = 0;
+}
+
+function tearPoints(x0) {
+  const H = innerHeight, pts = [[x0, -4]];
+  let x = x0, y = 0;
+  while (y < H) {
+    y += 9 + Math.random() * 20;
+    x += (Math.random() - .5) * 22;
+    x = x0 + clamp(x - x0, -46, 46);
+    pts.push([x + (Math.random() - .5) * 7, Math.min(y, H + 4)]);
+  }
+  return pts;
+}
+
+function cloneHome() {
+  const c = home.cloneNode(true);
+  c.removeAttribute('id');
+  c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  c.querySelectorAll('.is-charging').forEach(e => e.classList.remove('is-charging'));
+  c.style.visibility = 'visible';
+  c.removeAttribute('inert');
+  return c;
+}
+
+function buildHalves(pts) {
+  const W = innerWidth, H = innerHeight;
+  const seam = pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',');
+  const polyL = `polygon(-10px -10px,${seam},-10px ${H + 10}px)`;
+  const polyR = `polygon(${W + 10}px -10px,${seam},${W + 10}px ${H + 10}px)`;
+  tear.innerHTML = '';
+  const make = poly => {
+    const half = document.createElement('div'); half.className = 'tear-half';
+    const clip = document.createElement('div'); clip.className = 'tear-clip';
+    clip.style.clipPath = poly; clip.style.webkitClipPath = poly;
+    clip.appendChild(cloneHome()); half.appendChild(clip); tear.appendChild(half);
+    return half;
+  };
+  return [make(polyL), make(polyR)];
+}
+
+function frames(side) {
+  const W = innerWidth, H = innerHeight, s = side === 'L' ? -1 : 1;
+  return [
+    { transform: 'translate3d(0,0,0) rotate(0deg)' },
+    { transform: `translate3d(${s * 7}px,-3px,0) rotate(${s * .5}deg)`, offset: .16 },
+    { transform: `translate3d(${s * W * .66}px,${H * .05}px,0) rotate(${s * 7}deg)` }
+  ];
+}
+
+function seamFlash(pts) {
+  const svg = `<svg class="seam" viewBox="0 0 ${innerWidth} ${innerHeight}"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#ffd9a0" stroke-width="1.6" style="filter:drop-shadow(0 0 6px #ffb547)"/></svg>`;
+  tear.innerHTML = svg;
+  const el = tear.firstElementChild;
+  return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }).finished.then(() => tear.innerHTML = '');
+}
+
+async function ripOpen(x) {
+  stage.hidden = false;
+  root.style.setProperty('--dummy', '0');
+  requestAnimationFrame(() => stage.classList.add('is-in'));
+  if (reduced) {
+    home.style.visibility = 'hidden';
+    await stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished;
+    return;
+  }
+  S.pts = tearPoints(x);
+  const [L, R] = buildHalves(S.pts);
+  home.style.visibility = 'hidden';
+  const inner = $('.stage-inner');
+  inner.animate([{ opacity: 0, transform: 'scale(.965)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 160, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  const opt = { duration: 950, easing: 'cubic-bezier(.62,0,.26,1)', fill: 'forwards' };
+  L.style.transformOrigin = '0% 100%'; R.style.transformOrigin = '100% 100%';
+  await Promise.all([L.animate(frames('L'), opt).finished, R.animate(frames('R'), opt).finished]);
+  tear.innerHTML = '';
+}
+
+function hideStage() {
+  stage.hidden = true; stage.classList.remove('is-in');
+  stage.getAnimations({ subtree: true }).forEach(a => a.cancel());
+}
+async function ripClose() {
+  if (reduced) {
+    await stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).finished;
+    home.style.visibility = '';
+    hideStage();
+    return;
+  }
+  if (!S.pts || S.pts[S.pts.length - 1][1] < innerHeight) S.pts = tearPoints(innerWidth / 2);
+  const [L, R] = buildHalves(S.pts);
+  L.style.transformOrigin = '0% 100%'; R.style.transformOrigin = '100% 100%';
+  const opt = { duration: 720, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards', direction: 'reverse' };
+  $('.stage-inner').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
+  await Promise.all([L.animate(frames('L'), opt).finished, R.animate(frames('R'), opt).finished]);
+  home.style.visibility = '';
+  hideStage();
+  // tiny slam as the halves meet
+  home.animate([{ transform: 'scale(1.006)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  await seamFlash(S.pts);
+}
+
+async function openStage(name, trigger) {
+  if (!META[name]) return;
+  if (S.open) { setSection(name); history.replaceState({ s: name }, '', '#' + name); return; }
+  if (S.busy || performance.now() < S.cooldown) return;
+  S.busy = true; S.trigger = trigger || null;
+  setSection(name);
+  let x = innerWidth / 2;
+  if (trigger) { const r = trigger.getBoundingClientRect(); x = innerWidth / 2 + ((r.left + r.width / 2) - innerWidth / 2) * .35; }
+  home.setAttribute('inert', '');
+  await ripOpen(x);
+  S.open = name; S.busy = false;
+  if (location.hash !== '#' + name) { history.pushState({ s: name }, '', '#' + name); S.pushed = true; }
+  $('#stageTitle').focus({ preventScroll: true });
+}
+
+async function closeStage(fromPop) {
+  if (!S.open || S.busy) return;
+  S.busy = true;
+  if (!$('#sheet').hidden) closeSheet(true);
+  $$('.stage-inner').forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  await ripClose();
+  home.removeAttribute('inert');
+  S.open = null; S.busy = false; S.cooldown = performance.now() + 700;
+  if (!fromPop) {
+    if (S.pushed) { S.pushed = false; history.back(); }
+    else history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (S.trigger) S.trigger.focus({ preventScroll: true });
+}
+
+// hover intent: hover to charge, it rips open. click or tap opens instantly
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+$$('[data-open]', home).forEach(el => {
+  let timer;
+  el.addEventListener('click', e => { e.preventDefault(); clearTimeout(timer); el.classList.remove('is-charging'); openStage(el.dataset.open, el); });
+  if (!canHover || el.classList.contains('name')) return;
+  el.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse' || S.open || S.busy) return;
+    el.classList.add('is-charging');
+    timer = setTimeout(() => { el.classList.remove('is-charging'); openStage(el.dataset.open, el); }, 380);
+  });
+  el.addEventListener('pointerleave', () => { clearTimeout(timer); el.classList.remove('is-charging'); });
+});
+$$('.tab', stage).forEach(t => t.addEventListener('click', () => openStage(t.dataset.tab)));
+$('#closeStage').addEventListener('click', () => closeStage());
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#sheet').hidden) closeSheet(); else closeStage();
+});
+addEventListener('popstate', () => {
+  const h = location.hash.slice(1);
+  if (META[h]) { S.open ? setSection(h) : openStage(h); }
+  else if (S.open) { S.pushed = false; closeStage(true); }
+});
+// deep links (#work etc.) rip open shortly after load
+if (META[location.hash.slice(1)]) setTimeout(() => openStage(location.hash.slice(1)), 700);
+
+/* =========================================================
+   WORK SHEET (card expands into detail)
+   ========================================================= */
+const sheet = $('#sheet'), panel = $('#sheetPanel');
+let sheetCard = null;
+function fromRect(card) {
+  const a = card.getBoundingClientRect(), b = panel.getBoundingClientRect();
+  return `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`;
+}
+function openSheet(w, card) {
+  sheetCard = card;
+  $('#sheetRole').textContent = w.role;
+  $('#sheetTitle').textContent = w.title;
+  $('#sheetKind').textContent = w.kind;
+  $('#sheetDesc').textContent = w.desc;
+  $('#sheetTags').innerHTML = w.tags.map(t => `<span class="chip">${t}</span>`).join('');
+  $('#sheetLinks').innerHTML = w.links.map(([t, u], i) => `<a class="btn ${i ? '' : 'primary'}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');
+  const media = $('#sheetMedia');
+  media.innerHTML = w.yt ? `<img src="assets/work/yt-${w.yt}.jpg" alt="">`
+    : w.media.img.length > 1 ? `<div class="gallery">${w.media.img.map(s => `<img src="${s}" alt="${w.title}, behind the scenes">`).join('')}</div>`
+    : `<img src="${w.media.img[0]}" alt="${w.title}">`;
+  sheet.hidden = false;
+  const done = () => {
+    if (w.yt) media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&modestbranding=1${w.start ? '&start=' + w.start : ''}" title="${w.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('.sheet-close').focus({ preventScroll: true });
+  };
+  if (reduced) return done();
+  $('.sheet-backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+  panel.animate([{ transform: fromRect(card), borderRadius: '24px', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.2,.9,.2,1)' }).finished.then(done);
+}
+async function closeSheet(instant) {
+  if (sheet.hidden) return;
+  $('#sheetMedia').innerHTML = $('#sheetMedia').querySelector('iframe') ? '' : $('#sheetMedia').innerHTML;
+  if (!instant && !reduced && sheetCard) {
+    $('.sheet-backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' });
+    await panel.animate([{ transform: 'none', opacity: 1 }, { transform: fromRect(sheetCard), opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.5,0,.75,0)' }).finished;
+    $('.sheet-backdrop').getAnimations().forEach(a => a.cancel());
+  }
+  sheet.hidden = true;
+  if (sheetCard) sheetCard.focus({ preventScroll: true });
+}
+$('#mediaGrid').addEventListener('click', e => {
+  const c = e.target.closest('[data-work]'); if (!c) return;
+  openSheet(WORK.find(w => w.id === c.dataset.work), c);
+});
+$$('[data-close-sheet]').forEach(b => b.addEventListener('click', () => closeSheet()));
+
+window.__sky = paintSky;
+})();
+</script>
 </body>
 </html>
