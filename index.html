@@ -61,6 +61,21 @@
             letter-spacing: 0.5px;
         }
 
+        .hire-quote {
+            position: fixed;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #555;
+            font-style: italic;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            z-index: 999;
+            pointer-events: none;
+        }
+
         .info-button {
             width: 20px;
             height: 20px;
@@ -89,7 +104,10 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            max-width: 90vw;
             z-index: 1000;
         }
 
@@ -314,6 +332,40 @@
             background: #222;
         }
 
+        .skill-item.main-skill {
+            border-color: #444;
+            background: #151515;
+        }
+
+        .skill-item.main-skill:hover {
+            border-color: #fff;
+            background: #222;
+        }
+
+        .skill-group-title {
+            font-size: 11px;
+            color: #666;
+            text-transform: lowercase;
+            letter-spacing: 1.5px;
+            margin: 40px auto 16px;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .skill-group-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .skills-quote {
+            text-align: center;
+            font-size: 13px;
+            font-style: italic;
+            color: #777;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            margin-top: 40px;
+        }
+
         /* Work grid */
         .work-grid {
             display: grid;
@@ -355,6 +407,83 @@
             width: 100%;
             height: 100%;
             border: none;
+        }
+
+        .work-preview.ig {
+            aspect-ratio: auto;
+            display: flex;
+            justify-content: center;
+            max-height: 520px;
+            overflow: hidden;
+        }
+
+        .work-preview.ig iframe {
+            width: 100% !important;
+        }
+
+        .photo-preview {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-preview-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .photo-preview-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.82);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .photo-preview-link:hover img {
+            filter: brightness(1);
+            transform: scale(1.03);
+        }
+
+        .play-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .work-roles {
+            color: #666;
+            font-size: 11px;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            margin: -10px 0 15px;
         }
 
         .work-link {
@@ -436,10 +565,33 @@
            data-tooltip="email">
             💌
         </a>
-        <a href="tel:7868641873" 
-           class="contact-icon phone" 
+        <a href="tel:7868641873"
+           class="contact-icon phone"
            data-tooltip="call me">
-            📱
+            ☎️
+        </a>
+        <a href="https://music.darrelljwells.com"
+           target="_blank"
+           class="contact-icon music"
+           data-tooltip="music">
+            🎵
+        </a>
+        <a href="https://apps.darrelljwells.com"
+           target="_blank"
+           class="contact-icon apps"
+           data-tooltip="apps">
+            🧩
+        </a>
+        <a href="https://youtube.com/@darrelljavan"
+           target="_blank"
+           class="contact-icon youtube"
+           data-tooltip="youtube">
+            ▶️
+        </a>
+        <a href="timeline.html"
+           class="contact-icon timeline"
+           data-tooltip="timeline">
+            📜
         </a>
     </div>
 
@@ -449,10 +601,12 @@
             <nav class="main-nav">
                 <a class="nav-link" onclick="showSection('skills')">my skills</a>
                 <a class="nav-link" onclick="showSection('work')">my work</a>
-                <a class="nav-link" href="timeline.html">my story</a>
+                <a class="nav-link" href="story.html">my story</a>
             </nav>
         </div>
     </div>
+
+    <div class="hire-quote">"if you're reading this... you should hire me."</div>
 
     <!-- About Section -->
     <div class="about-section" id="aboutSection">
@@ -473,15 +627,33 @@
         <div class="close-button" onclick="closeSection()">×</div>
         <div class="section-content">
             <h2 class="section-title">my skills</h2>
+
+            <div class="skill-group-title">main skills — production</div>
+            <div class="skills-grid">
+                <div class="skill-item main-skill">
+                    live sound engineering — mixing, PA systems, monitor mixes, signal flow, troubleshooting on the fly
+                </div>
+                <div class="skill-item main-skill">
+                    audio direction for film, podcasts, documentaries & albums (Full Sail University, Audio Production)
+                </div>
+                <div class="skill-item main-skill">
+                    on-set production — camera operating, directing, production assistance for touring artists & film sets
+                </div>
+                <div class="skill-item main-skill">
+                    show & event production — 3 years freelance across the country, from load-in to strike
+                </div>
+                <div class="skill-item main-skill">
+                    video editing & post — turning raw footage into a finished, releasable story
+                </div>
+                <div class="skill-item main-skill">
+                    stagehand / production assistant at multiple music festivals across the country
+                </div>
+            </div>
+
+            <div class="skill-group-title">side skills</div>
             <div class="skills-grid">
                 <div class="skill-item">
-                    record/edit/direct video + audio (albums, podcasts, documentaries, music videos, etc.)
-                </div>
-                <div class="skill-item">
-                    take professional photos (headshots, candids, etc.)
-                </div>
-                <div class="skill-item">
-                    design + print merchandise/apparel (level 2)
+                    professional photography (headshots, candids, on-set stills)
                 </div>
                 <div class="skill-item">
                     build websites, automations & apps (frontend + backend)
@@ -489,7 +661,12 @@
                 <div class="skill-item">
                     marketing strategy, brand consulting, and product management
                 </div>
+                <div class="skill-item">
+                    design + print merchandise/apparel
+                </div>
             </div>
+
+            <div class="skills-quote">"i am passionate for sound... also silence, lol"</div>
         </div>
     </div>
 
@@ -501,52 +678,110 @@
             <div class="work-grid">
                 <div class="work-item">
                     <div class="work-content">
-                        <h3 class="work-title">audio director for "beneath the roots of plenty" film</h3>
-                        <div class="work-preview">
-                            <iframe src="https://drive.google.com/file/d/1lXqcQRoA3HNqb13nx5QykUHMO38lmDWV/preview" 
-                                    allow="autoplay"></iframe>
+                        <h3 class="work-title">audio director — "beneath the roots of plenty" (short film)</h3>
+                        <div class="work-preview photo-preview">
+                            <a href="https://www.instagram.com/p/DMoliBgM5Hz/" target="_blank" class="photo-preview-link">
+                                <img src="assets/work/btrp-1.jpg" alt="behind the scenes, beneath the roots of plenty short film audio direction">
+                                <span class="play-badge">▶</span>
+                            </a>
                         </div>
-                        <a href="https://drive.google.com/file/d/1lXqcQRoA3HNqb13nx5QykUHMO38lmDWV/view?usp=sharing" 
-                           target="_blank" 
-                           class="work-link">view full</a>
+                        <a href="https://www.instagram.com/p/DMoliBgM5Hz/"
+                           target="_blank"
+                           class="work-link">view on instagram</a>
+                        &nbsp;·&nbsp;
+                        <a href="https://drive.google.com/file/d/1lXqcQRoA3HNqb13nx5QykUHMO38lmDWV/view?usp=sharing"
+                           target="_blank"
+                           class="work-link">full cut</a>
                     </div>
                 </div>
                 <div class="work-item">
                     <div class="work-content">
-                        <h3 class="work-title">camera operator for "hunnyBee" shoot</h3>
-                        <div class="work-preview">
-                            <iframe src="https://drive.google.com/file/d/1BAC5cngj02Igf0zPbRYXCfieRe4EwV9L/preview" 
-                                    allow="autoplay"></iframe>
+                        <h3 class="work-title">production assistant — dababy, "her" shoot</h3>
+                        <div class="work-preview ig">
+                            <div class="photo-grid">
+                                <img src="assets/work/dababy-shoot-1.png" alt="behind the scenes, dababy her shoot, greenscreen setup">
+                                <img src="assets/work/dababy-shoot-2.png" alt="behind the scenes, dababy her shoot, studio lighting">
+                                <img src="assets/work/dababy-shoot-3.png" alt="on set, dababy her shoot">
+                            </div>
                         </div>
-                        <a href="https://drive.google.com/file/d/1BAC5cngj02Igf0zPbRYXCfieRe4EwV9L/view?usp=sharing" 
-                           target="_blank" 
-                           class="work-link">view full</a>
+                        <a href="https://www.instagram.com/reel/DNYf4iIJt9H/"
+                           target="_blank"
+                           class="work-link">watch the reel on instagram</a>
                     </div>
                 </div>
                 <div class="work-item">
                     <div class="work-content">
-                        <h3 class="work-title">production assistant for dababy</h3>
+                        <h3 class="work-title">camera operator — "hunnyBee" shoot</h3>
                         <div class="work-preview">
-                            <iframe src="https://drive.google.com/file/d/10ZqyfqXj3mTDzmqasSqXE5cw5tilQ4BQ/preview" 
-                                    allow="autoplay"></iframe>
+                            <iframe src="https://www.youtube.com/embed/SF3bFCaC2IM"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen></iframe>
                         </div>
-                        <a href="https://drive.google.com/file/d/10ZqyfqXj3mTDzmqasSqXE5cw5tilQ4BQ/view?usp=sharing" 
-                           target="_blank" 
-                           class="work-link">view full</a>
+                        <a href="https://youtu.be/SF3bFCaC2IM"
+                           target="_blank"
+                           class="work-link">watch on youtube</a>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <div class="work-content">
+                        <h3 class="work-title">road to coachella — show episode</h3>
+                        <div class="work-roles">audio mixing/engineering, producer, creative direction, editing</div>
+                        <div class="work-preview">
+                            <iframe src="https://www.youtube.com/embed/nEkYze4j2oI"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen></iframe>
+                        </div>
+                        <a href="https://youtu.be/nEkYze4j2oI"
+                           target="_blank"
+                           class="work-link">watch on youtube</a>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <div class="work-content">
+                        <h3 class="work-title">real life w/ dj wells — podcast episode</h3>
+                        <div class="work-roles">audio mixing/engineering, producer, creative direction, editing, production lead</div>
+                        <div class="work-preview">
+                            <iframe src="https://www.youtube.com/embed/FwA0-UIW0Ic?start=98"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen></iframe>
+                        </div>
+                        <a href="https://youtu.be/FwA0-UIW0Ic?si=THaQ1BWVIFBL-3wZ&t=98"
+                           target="_blank"
+                           class="work-link">watch on youtube</a>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <div class="work-content">
+                        <h3 class="work-title">celsius — spec ad</h3>
+                        <div class="work-roles">sound designer, model</div>
+                        <div class="work-preview photo-preview">
+                            <a href="https://www.instagram.com/reel/C8Ca7xlxPAM/" target="_blank" class="photo-preview-link">
+                                <img src="assets/work/celsius-1.jpg" alt="celsius spec ad, sound design and modeling">
+                            </a>
+                        </div>
+                        <a href="https://www.instagram.com/reel/C8Ca7xlxPAM/"
+                           target="_blank"
+                           class="work-link">view on instagram</a>
                     </div>
                 </div>
                 <div class="work-item">
                     <div class="work-content">
                         <h3 class="work-title">creative director + camera op + audio director + video editor + visual story teller</h3>
                         <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/ywqzYaVteLY" 
-                                    title="YouTube video player" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            <iframe src="https://www.youtube.com/embed/ywqzYaVteLY"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     allowfullscreen></iframe>
                         </div>
-                        <a href="https://youtu.be/ywqzYaVteLY" 
-                           target="_blank" 
+                        <a href="https://youtu.be/ywqzYaVteLY"
+                           target="_blank"
                            class="work-link">watch on youtube</a>
                     </div>
                 </div>
@@ -554,14 +789,14 @@
                     <div class="work-content">
                         <h3 class="work-title">creative director + camera op + audio director + video editor + visual story teller</h3>
                         <div class="work-preview">
-                            <iframe src="https://www.youtube.com/embed/aUKMZ-bFHvQ" 
-                                    title="YouTube video player" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            <iframe src="https://www.youtube.com/embed/aUKMZ-bFHvQ"
+                                    title="YouTube video player"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     allowfullscreen></iframe>
                         </div>
-                        <a href="https://youtu.be/aUKMZ-bFHvQ" 
-                           target="_blank" 
+                        <a href="https://youtu.be/aUKMZ-bFHvQ"
+                           target="_blank"
                            class="work-link">watch on youtube</a>
                     </div>
                 </div>

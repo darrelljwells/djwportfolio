@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darrell J. Wells — My Story</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #000;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+  }
+
+  .stars, .stars2, .stars3 {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: 0;
+  }
+
+  .close-button {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+
+  .close-button:hover { background: #fff; color: #000; }
+
+  .skip {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #666;
+    font-size: 11px;
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    z-index: 10;
+    border: 1px solid #333;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.6);
+    transition: all 0.3s ease;
+  }
+
+  .skip:hover { color: #fff; border-color: #fff; }
+
+  .fade-title {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    text-align: center;
+    animation: titleFade 2.2s ease-in forwards;
+    pointer-events: none;
+  }
+
+  .fade-title h1 {
+    color: #4bd5ff;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(36px, 9vw, 90px);
+    letter-spacing: 10px;
+    text-transform: uppercase;
+  }
+
+  .fade-title .kicker {
+    display: block;
+    color: #4bd5ff;
+    font-size: clamp(13px, 2vw, 20px);
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  @keyframes titleFade {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    65% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .crawl-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+    perspective: 1000px;
+    perspective-origin: 50% 100%;
+  }
+
+  .crawl {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 92%;
+    transform-origin: 50% 100%;
+    transform: translateX(-50%) rotateX(25deg);
+    animation: crawl 100s linear 2s forwards;
+  }
+
+  @keyframes crawl {
+    0%   { top: 100%; }
+    100% { top: -750%; }
+  }
+
+  .crawl p {
+    color: #ffd23f;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    font-size: clamp(28px, 6.5vw, 64px);
+    margin: 0 0 60px;
+  }
+
+  .crawl h2 {
+    color: #ffd23f;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: clamp(36px, 8vw, 84px);
+    margin: 0 0 50px;
+    text-transform: uppercase;
+  }
+
+  .end-note {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #444;
+    font-size: 11px;
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: endFade 6s ease-in 90s forwards;
+    text-align: center;
+    z-index: 4;
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  @keyframes endFade {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  .end-note a {
+    color: #999;
+    text-decoration: none;
+    border-bottom: 1px solid #444;
+  }
+  .end-note a:hover { color: #fff; border-color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crawl { animation: none; top: 12%; }
+    .fade-title { animation: none; opacity: 0; display: none; }
+    .end-note { animation: none; opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .crawl { width: 96%; }
+  }
+</style>
+</head>
+<body>
+
+  <canvas class="stars" id="stars"></canvas>
+
+  <a class="close-button" href="index.html">×</a>
+  <a class="skip" href="index.html">skip →</a>
+
+  <div class="fade-title">
+    <div>
+      <span class="kicker">a portfolio, not so far away</span>
+      <h1>My Story</h1>
+    </div>
+  </div>
+
+  <div class="crawl-container">
+    <div class="crawl">
+      <h2>My Story</h2>
+
+      <p>
+        It started with two jobs, a room by the beach, and a stubborn belief
+        that the work would eventually catch up to the vision.
+      </p>
+
+      <p>
+        Graduated Full Sail University with a degree in Audio Production —
+        then immediately left the classroom for the real one: the road.
+      </p>
+
+      <p>
+        For three years, freelance audio engineering took me across the
+        country. Different stages, different rooms, same rule — the mix has
+        to be right before anyone notices you were there.
+      </p>
+
+      <p>
+        Somewhere along the way, sound turned into picture. Camera in hand,
+        headphones on, learning to direct the eye the same way I'd been
+        trained to direct the ear.
+      </p>
+
+      <p>
+        Production Assistant on set for DaBaby. Camera operator on the
+        "hunnyBee" shoot. Audio Director on the independent film
+        "Beneath The Roots Of Plenty." Creative director, editor, and
+        visual storyteller — often all four in the same day.
+      </p>
+
+      <p>
+        Somewhere in there I also picked up frontend, backend, marketing,
+        and brand strategy — not to leave production, but because I like
+        knowing how every part of the machine works.
+      </p>
+
+      <p>
+        Still, the through-line never moved. Show up early. Know the gear.
+        Protect the room. Make it look effortless because the work behind
+        it wasn't.
+      </p>
+
+      <p>
+        Now based in Los Angeles — building, shooting, mixing, and looking
+        for the next room worth being in.
+      </p>
+
+      <h2>The Mission Continues</h2>
+
+      <p>
+        If you're reading this far, you already know how this part goes.
+      </p>
+    </div>
+  </div>
+
+  <div class="end-note">
+    that's the story so far. <a href="index.html">back home</a> or see the
+    full <a href="timeline.html">timeline</a>.
+  </div>
+
+  <script>
+    // simple starfield, no external assets
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 220 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.2,
+        a: Math.random() * 0.6 + 0.3
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw() {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
